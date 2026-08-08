@@ -96,22 +96,22 @@ layout: project
 {{% col 12 %}}{{< separator >}}{{% /col %}}
 {{< col 3 empty >}}{{< /col >}}
 {{% col 6 %}}
-{{< video h264="Blue-Spikes-1.mp4" muted="true" class="video-margin" >}}
+{{< video h264="Blue-Spikes-1.mp4" muted="true" class="video-margin" ratio="1080/1440" >}}
 {{% /col %}}
 {{< col 3 empty >}}{{< /col >}}
 
 {{% col 5 %}}
-{{< video h264="Blue-Spikes-7.mp4" muted="true" class="video-margin" >}}{{% /col %}}
+{{< video h264="Blue-Spikes-7.mp4" muted="true" class="video-margin" ratio="1080/1440" >}}{{% /col %}}
 {{% col 5 %}}
-{{< video h264="Blue-Spikes-9.mp4" muted="true" class="video-margin" >}}{{% /col %}}
+{{< video h264="Blue-Spikes-9.mp4" muted="true" class="video-margin" ratio="1080/1440" >}}{{% /col %}}
 {{< col 2 empty >}}{{< /col >}}
 
 {{< col 2 empty >}}{{< /col >}}
 {{% col 5 %}}
-{{< video h264="Shiny-Ceramic-Heads-3.mp4" muted="true" class="video-margin" >}}{{% /col %}}
+{{< video h264="Shiny-Ceramic-Heads-3.mp4" muted="true" class="video-margin" ratio="1080/1440" >}}{{% /col %}}
 {{% col 5 %}}
 {{< separator >}}
-{{< video h264="Shiny-Ceramic-Heads-4-1.mp4" muted="true" class="video-margin" >}}{{% /col %}}
+{{< video h264="Shiny-Ceramic-Heads-4-1.mp4" muted="true" class="video-margin" ratio="1080/1440" >}}{{% /col %}}
 
 {{% col 12 %}}{{< separator >}}{{% /col %}}
 {{% col 6 %}}
@@ -139,19 +139,19 @@ layout: project
 
 {{% col 12 %}}{{< separator >}}{{% /col %}}
 {{% col 12 %}}
-{{< video h264="ENV_HQ_042.mp4" muted="true" class="video-margin" >}}
+{{< video h264="ENV_HQ_042.mp4" muted="true" class="video-margin" ratio="2800/700" >}}
 {{% /col %}}
 {{% col 12 %}}
-{{< video h264="Wall-Content_016.mp4" muted="true" class="video-margin" >}}
+{{< video h264="Wall-Content_016.mp4" muted="true" class="video-margin" ratio="2800/700" >}}
 {{% /col %}}
 {{% col 12 %}}
-{{< video h264="Wall-Content_020.mp4" muted="true" class="video-margin" >}}
+{{< video h264="Wall-Content_020.mp4" muted="true" class="video-margin" ratio="2800/700" >}}
 {{% /col %}}
 
 {{% col 12 %}}{{< separator >}}{{% /col %}}
 {{< col 2 empty >}}{{< /col >}}
 {{% col 6 %}}
-{{< video h264="LAB_P_GT_720p.mp4" muted="true" class="video-margin" >}}
+{{< video h264="LAB_P_GT_720p.mp4" muted="true" class="video-margin" ratio="720/1280" >}}
 {{% /col %}}
 {{< col 4 empty >}}{{< /col >}}
 
@@ -199,13 +199,13 @@ layout: project
 
 {{% col 12 %}}{{< separator >}}{{% /col %}}
 {{% col 12 %}}
-{{< video h264="MusicWall_R2_03-1.mp4" muted="true" class="video-margin" >}}
+{{< video h264="MusicWall_R2_03-1.mp4" muted="true" class="video-margin" ratio="1280/720" >}}
 {{% /col %}}
 {{% col 6 %}}
-{{< video h264="SAM_MW_Cubes_014_v02_720p_Cut.mp4" muted="true" class="video-margin" >}}
+{{< video h264="SAM_MW_Cubes_014_v02_720p_Cut.mp4" muted="true" class="video-margin" ratio="1280/720" >}}
 {{% /col %}}
 {{% col 6 %}}
-{{< video h264="SAM_MW_Cubes_048_v02.mp4" muted="true" class="video-margin" >}}
+{{< video h264="SAM_MW_Cubes_048_v02.mp4" muted="true" class="video-margin" ratio="1920/1080" >}}
 {{% /col %}}
 
 {{% col 12 %}}{{< separator >}}{{% /col %}}
@@ -324,10 +324,10 @@ layout: project
 {{< col 2 empty >}}{{< /col >}}
 {{% col 4 %}}
 {{< separator >}}
-{{< video h264="DOR_Furnishings_001_Low.mp4" muted="true" class="video-margin" >}}
+{{< video h264="DOR_Furnishings_001_Low.mp4" ratio="9/16" muted="true" class="video-margin" >}}
 {{% /col %}}
 {{% col 4 %}}
-{{< video h264="DOR_Furnishings_003_Low.mp4" muted="true" class="video-margin" >}}
+{{< video h264="DOR_Furnishings_003_Low.mp4" ratio="9/16" muted="true" class="video-margin" >}}
 {{% /col %}}
 {{< col 2 empty >}}{{< /col >}}
 
@@ -378,7 +378,7 @@ layout: project
 {{% col 12 %}}{{< separator >}}{{% /col %}}
 {{< col 3 empty >}}{{< /col >}}
 {{% col 6 %}}
-{{< video h264="Universe_Lola-standUp-pose-1.mp4" muted="true" class="video-margin" >}}
+{{< video h264="Universe_Lola-standUp-pose-1.mp4" muted="true" class="video-margin" ratio="1280/1280" >}}
 {{% /col %}}
 {{< col 3 empty >}}{{< /col >}}
 
@@ -431,7 +431,7 @@ layout: project
 {{% col 12 %}}{{< separator >}}{{% /col %}}
 {{< col 4 empty >}}{{< /col >}}
 {{% col 4 %}}
-{{< video h264="QUOORI_AI_001_v04_CAM01_0100-1199-blurred-Cut.mp4" muted="true" class="video-margin" >}}
+{{< video h264="QUOORI_AI_001_v04_CAM01_0100-1199-blurred-Cut.mp4" muted="true" class="video-margin" ratio="500/1000" >}}
 {{% /col %}}
 {{< col 4 empty >}}{{< /col >}}
 

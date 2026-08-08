@@ -1,0 +1,354 @@
+# AI Conversations Backup
+
+## 2026-07-21
+**Tasks Completed:**
+- Investigated the project structure (`rirsc.github.io`) and explained the architecture (Hugo, `hugo-ficurinia` theme, content organization, custom SCSS).
+- Launched the Hugo server locally to view the site.
+- Investigated the dark/light mode behavior. Discovered that the theme defaulted to light, but a custom script (`static/js/theme-toggle.js`) was forcing dark mode on initial load using `sessionStorage`.
+- Fixed the theme FOUC (Flash of Unstyled Content) by refactoring `theme-toggle.js` to apply the theme synchronously in the `<head>` to avoid flashing. Committed and pushed.
+- Added a cache-buster (`?v={{ now.Unix }}`) to the `theme-toggle.js` script tag in `layouts/partials/footer.html` to bypass aggressive mobile caching. Committed and pushed.
+- Performed an architectural audit and proposed a 4-step cleanup plan (`implementation_plan.md`):
+  1. Modularize SCSS
+  2. Adopt Page Bundles
+  3. Replace raw HTML with Shortcodes
+  4. General cleanup
+- User approved moving forward with Step 1: Modularize the SCSS.
+- Created `.gitignore` to ignore the `AGENTS.md` file as requested.
+
+- Began breaking down `assets/scss/style.scss` into modular partials (`_variables`, `_typography`, `_layout`, `_grid`, `_components`, `_projects`).
+- Encountered a limitation in the Hugo asset pipeline: Hugo's `resources.ToCSS` compiler uses LibSass, which does not evaluate Hugo's Go template variables (`{{ ... }}`) inside `@import`ed SCSS partials. Since the theme relies heavily on Go templates injected directly into the SCSS (for conditional CSS and site data), modularizing the SCSS via native `@import` breaks the build.
+- Reverted the SCSS modularization to keep the monolithic `style.scss` intact, ensuring the site continues to build properly.
+
+- User opted to leave SCSS monolithic for now and move on to Step 2: Adopt Page Bundles.
+- Created `refactor/page-bundles` branch.
+- Successfully executed a PowerShell script to migrate all standalone `.md` files in `content/projects/`, `content/posts/`, and `content/pages/` into Hugo Page Bundles.
+- Colocated associated media from `content/images/` and `content/videos/` directly next to their respective `index.md` files, and automatically updated absolute paths in the markdown to relative paths.
+- Left the `content/quotes/` directory untouched as requested, since they lack associated media.
+- Cleaned up empty legacy media directories.
+
+**Next Steps:**
+- Wait for the user to review the changes locally and provide explicit approval to commit to Git.
+- Proceed to Step 3 (Replace raw HTML with Shortcodes) of the audit plan.
+
+- User initially rejected the Page Bundles due to confusion about folder structures. Rolled back the entire migration.
+- Re-ran the migration script after explaining how Hugo generates HTML versus maintaining the Markdown source files.
+- Addressed several bugs discovered after the migration:
+  1. Encoding issues (mangled characters like `lâ€™m`) fixed by enforcing UTF-8 without BOM during PowerShell `Get-Content`/`Set-Content`.
+  2. Spaces in image filenames ignored by the regex, causing missing media. Fixed the regex pattern.
+  3. `etc` bundle swallowing `gigs` and `digital-love` paths. Fixed by skipping `etc.md` in the bundling process to prevent creating a leaf bundle that hid its children.
+  4. FOUC glitch resurfaced due to using `defer` on the theme script in `footer.html`. Fixed by overriding the theme and injecting the script synchronously into `<head>`.
+  5. Missing timeline images caused by Hugo not resolving relative inline Markdown media paths on the homepage (`/`). Fixed by overriding `layouts/_default/_markup/render-image.html` and updating `layouts/shortcodes/video.html`, `layouts/partials/single_post.html`, `layouts/partials/single_post_expanded.html`, and `layouts/partials/article_card.html` to natively use Hugo's `.Resources.GetMatch`.
+  6. The "Lab" title reappeared due to a hardcoded filename check in `layouts/projects/single.html` that broke when `lab.md` became `lab/index.md`. Fixed by incorporating `.Params.showtitle` logic.
+- Restarted Hugo server binding to `0.0.0.0` for local mobile testing.
+- User reviewed the fixes across mobile and desktop, and explicitly approved the completion of Phase 2 (Page Bundles).
+
+## 2026-07-22
+**Tasks Completed:**
+- Created Git branch `refactor/shortcodes` to safely begin Step 3.
+- Created elegant Hugo Layout Shortcodes (`grid`, `col`, `separator`, `separator-small`, `project-text`, `project-credits`, `work-history`, `flex-center`) to replace the monolithic HTML layout `div` blocks used throughout the site content.
+- Wrote a robust Python migration script to iterate over every markdown file in the `content/` folder, replacing the raw HTML elements with the new shortcode syntax.
+- Fixed a bug where Markdown's 4-space code block rule accidentally parsed shortcode HTML strings as literal code blocks. Resolved this by aggressively stripping all leading whitespace from every markdown file and the `video.html` template.
+- Modified the `video.html` shortcode template to unconditionally include the `playsinline` attribute and default `muted` to true, ensuring autoplay works seamlessly on modern mobile browsers.
+- User verified the local site build, confirming complete design parity for Works and Lab sections.
+
+**Next Steps:**
+- Wait for user's explicit approval to commit the `refactor/shortcodes` branch.
+- Proceed to Step 4 (General Cleanup), which will involve scrubbing the repository for dead code, unused CSS, or orphan files.
+
+- User approved the `refactor/shortcodes` branch. Committed and merged into `main`.
+- Proceeded to Step 4 (General Cleanup) and created branch `refactor/cleanup`.
+- Wrote a Python script (`find_unused_media.py`) that successfully identified and verified 67 orphaned media files in the legacy `content/images/` and `content/videos/` folders.
+- Safely deleted the legacy media folders, as well as several unused legacy shortcode templates.
+- Wrote a Python script (`remove_heroimage.py`) to systematically remove the dead `heroImage` frontmatter variable from 10 project markdown files, confirming that it was a legacy parameter no longer parsed by the theme.
+- Fixed a silent browser CSS parsing issue caused by unquoted `href` attributes in the `<link>` tag in the theme's `head.html`, which was causing browsers to sporadically reject the CSS stylesheet.
+- User verified the local site build, confirming full design parity and CSS stability.
+
+**Next Steps:**
+- Wait for user's explicit approval to commit the `refactor/cleanup` branch and merge into `main`.
+- Conclude the architectural audit and cleanup phase.
+
+## 2026-07-29: Refine Desktop Sidebar and Layout Alignment
+
+- Consolidated Works and Projects layouts to match, fixing their structure to correctly use the centered #contentContainer.
+- Implemented dynamic proportional scaling for sidebar text using em font sizes.
+- Aligned the Works grid with the footer by adjusting the max-width of .project to 1200px and matching .footer-inner width.
+- Added the bio snippet beneath the RIRSC title in the sidebar with precise layout and white-space: nowrap.
+- Committed the changes to the eature/desktop-lateral-menu branch.
+## 2026-07-30: Layout, Typography, and Content Polish Session
+
+**Technical Decisions & Code Changes:**
+- **Typography Scale:** Tightened the global typography scale in style.scss to be more refined (H1: 1.5em, H2: 1.4em, H3: 1.3em, H4: 1.2em, H5: 1.1em, H6: 1.0em).
+- **Project Subtitles:** Updated layouts/projects/single.html to render subtitles as <h5> instead of <h3>.
+- **CSS Grid Alignments:** 
+  - Allowed CSS Grid to auto-flow .project-text blocks instead of forcing them onto row 1, fixing overlapping text.
+  - Set .project-credits to grid-column: 1 / -1 so they span full-width and left-align perfectly with the footer.
+  - Surgically adjusted margin-top for .project-text blocks so the first block sits flush with the title, while subsequent blocks retain native heading margins for generous spacing from images above.
+- **RIRSC Logo Tweaks:** 
+  - Stripped inline ont-size constraints so the logo perfectly inherits H1 top-box alignment with project titles.
+  - Forced it to always render as ar(--default_dim_fg) (grey), overriding the theme's .active color swapping on the home page.
+  - Disabled pointer-events on desktop to make it an unclickable visual anchor, while preserving its clickability on mobile.
+  - Forced it to 1rem on mobile so it perfectly size-matches the other mobile menu links.
+- **Sidebar Menu:** 
+  - Renamed "WORKS" to "WORK".
+  - Temporarily hid "ML Brand Guidelines" by wrapping it in an HTML comment.
+  - Halved the vertical spacing by removing margin on list items and dropping line-height to 1.2, creating a denser, folder-like aesthetic.
+- **Content Updates:** 
+  - Updated the "Experience" tables in both content/pages/info/index.md and content/pages/etc/cv/index.md to include "2025-Present Google through Magic Leap" (linking to rvr.google.com).
+  - Implemented hardcoded percentage widths (25%, 30%, 45%) in the Info page desktop table to prevent the new employer name from wrapping.
+
+**Next Steps:**
+- All requested changes pushed to the repository.
+- User to review the live site and ensure the updated typographic hierarchy and tight sidebar layout hit the desired aesthetic.
+
+
+## 2026-07-30 (Session 2): Desktop Footer, Theme Toggle, and SPA Transitions
+
+**Technical Decisions & Code Changes:**
+- **Desktop Fixed Footer:** 
+  - Restored Ficurinia's footer on desktop, positioning it as ixed at the bottom left of the sidebar, exactly replicating the user's sketch.
+  - Adjusted formatting: updated links to Title Case, added the &#8599; (?) arrow natively adjacent to text, and fixed the copyright symbol.
+  - Tightly squashed vertical spacing using a line-height of 1 and negative margins (margin: -2px 0).
+  - Explicitly stripped all native hover states (opacity, text-decoration) so the footer links remain a static ar(--default_dim_fg).
+  - Added padding-bottom: 80px to #contentContainer on desktop to replace the physical footprint of the old footer and restore breathing room at the bottom of the main content column.
+- **Theme Toggle:** Repositioned the theme toggle icon to remain fixed in the top right corner on desktop.
+- **SPA Transitions (View Transitions API):** 
+  - Created a new Git branch (iew-transitions) to experiment with SPA-like navigation to eliminate page load "blinks".
+  - Injected the zero-JS <meta name="view-transition" content="same-origin" /> tag into the <head> to leverage the native View Transitions API for seamless cross-document fades on Chromium browsers.
+- **Version Control:** 
+  - User approved the changes on iew-transitions. 
+  - Merged iew-transitions into main, committed, and pushed to origin/main.
+
+**Next Steps:**
+- Await further instructions for UI/UX tweaks or content updates.
+
+- **Footer Updates:** Reverted all external footer links to uppercase without arrows. Reordered the links strictly by character length to create a visual pyramid shape (GITHUB, BLUESKY, MASTODON, GOODREADS, LETTERBOXD).
+- **Bug Fix:** Restored the Ficurinia theme toggle JavaScript file that was accidentally wiped out during the View Transitions API <head> injection.
+- Committed and pushed all changes to main.
+
+
+## 2026-07-31: Sidebar Fluid Typography and Structural Footer Refactor
+
+**Technical Decisions & Code Changes:**
+- Addressed overlapping text issues in the desktop sidebar when the browser height is reduced.
+- Refactored the desktop sidebar to use fluid typography (`clamp()` and `vh` units) so that text scales proportionately with the screen height.
+- Solved the footer overlap issue architecturally by duplicating the footer include inside the sidebar flex container and removing `position: fixed`.
+- Configured the sidebar footer to use `margin-top: auto` to push it to the bottom, ensuring it naturally flows with the text on short screens and never overlaps.
+- Hid the scrollbar while maintaining scroll functionality using native CSS properties.
+
+**Next Steps:**
+- The fluid sidebar is fully merged into `main` and pushed to GitHub.
+- Ready for any further layout tweaks or new feature additions.
+
+## 2026-08-01: Quotes Masonry Grid
+
+**Technical Decisions & Code Changes:**
+- Redesigned the quotes page to feature an organic, randomized masonry-style grid layout, taking inspiration from the Xiaomi project page.
+- Replaced the linear single-column quote list with a dynamic CSS grid implementation in `layouts/quotes/list.html`.
+- Configured quotes to use a fixed width of 5 columns, injecting random empty spacer columns to push quotes around the grid.
+- Used Hugo's `.Scratch` to explicitly pair quotes (90% chance of a 2-quote row) and guarantee they never overlap bounds by enforcing offset math.
+- Implemented a stateful coin flip to randomly stagger the paired quotes vertically (one receives a 0-4rem margin, the other receives a 10-14rem margin), ensuring they are never horizontally aligned.
+- Added the `layout-wide` class to the Quotes section in `layouts/_default/baseof.html` to allow the grid to span the full width of the screen.
+- Increased the pagination limit from 20 to 60 quotes per page to maximize the moodboard effect.
+
+**Next Steps:**
+- Merge the `quotes-masonry-grid` branch into main if the user is satisfied.
+
+## 2026-08-01: End of Session
+
+**Technical Decisions & Code Changes:**
+- Aborted the Cy Twombly SVG scribbles concept at user request to preserve the clean, solid block aesthetic of the new masonry grid.
+- Committed final metadata and formatting adjustments to individual quote markdown files.
+- Merged the \quotes-masonry-grid\ feature branch into \main\ and pushed to the remote repository.
+
+**Next Steps:**
+- None. Session concluded successfully.
+
+## 2026-08-01: Merge Fix
+
+**Technical Decisions & Code Changes:**
+- Addressed a merge conflict issue caused by Hugo's background generation of the \public/\ folder.
+- Executed \git checkout --theirs public/ resources/\ to force resolution of the generated files.
+- Successfully completed the merge commit of \quotes-masonry-grid\ into \main\ and pushed the final result.
+
+**Next Steps:**
+- None. The branch is successfully pushed.
+
+## 2026-08-01: Artifact Cleanup
+
+**Technical Decisions & Code Changes:**
+- Identified and removed old debugging HTML dumps (\samsung_html.txt\, \works_html.txt\) from the repository root.
+- Removed the \_drafts\ directory per user request to declutter the repository.
+- Retained \_scripts\ for future utility use.
+- Committed and pushed cleanup to \main\.
+
+**Next Steps:**
+- None.
+
+## 2026-08-01: Commit Check
+
+**Technical Decisions & Code Changes:**
+- Attempted a final commit and push at user request.
+- Working tree was already clean from previous cleanup.
+
+**Next Steps:**
+- None.
+
+## 2026-08-01: Navbar Active State Fix
+
+**Technical Decisions & Code Changes:**
+- Investigated a visual glitch where navbar links flashed orange with illegible gray text when clicked.
+- Discovered that the \.navbar a:hover\ CSS rule overrode the background and text color, but failed to override the \:focus\ and \:active\ states, causing them to fall back to the global \:active\ orange styling.
+- Extended the navbar CSS rule to \.navbar a:hover, .navbar a:focus, .navbar a:active\ in \style.scss\.
+- Committed and pushed to \main\.
+
+**Next Steps:**
+- None.
+
+## 2026-08-01: Fix Navbar Glitch (Round 2)
+
+**Technical Decisions & Code Changes:**
+- Discovered that the previous fix to .navbar a:hover was applied to the theme's style.scss (	hemes/hugo-ficurinia/assets/scss/style.scss).
+- Hugo was completely ignoring this file because there was an overriding copy of style.scss at the root of the repository (ssets/scss/style.scss).
+- Applied the :focus and :active pseudo-class fix to the correct root style.scss and pushed.
+
+
+## 2026-08-01: Theme Ejection
+
+**Technical Decisions & Code Changes:**
+- Created a new branch \eature/eject-theme\.
+- Safely merged the \	hemes/hugo-ficurinia\ folder into the root repository, skipping any files that already had root overrides to preserve user customizations.
+- Removed the \hugo-ficurinia\ theme setting from \hugo.toml\.
+- Deleted the \	hemes/hugo-ficurinia\ directory.
+- Added \public/\ and \esources/\ to \.gitignore\ and untracked them from git to resolve zombie caching issues on GitHub Pages deployments.
+- Verified the site compiles successfully and pushed the branch to GitHub.
+
+
+## 2026-08-01: Fix Incognito Light Mode Bug
+
+**Technical Decisions & Code Changes:**
+- Discovered that \static/js/theme-toggle.js\ was hardcoded to fall back to \'light'\ mode when no \localStorage\ preference was found (which happens in incognito mode).
+- Updated the javascript file to fall back to \'dark'\ mode to match the site's default.
+- Pushed the fix directly to main.
+
+
+## 2026-08-01: Fix Missing Works Images
+
+**Technical Decisions & Code Changes:**
+- Fixed the image paths in \content/pages/works/index.md\ for the RE:Brand, Live Wallpaper, Blissheer, and Promotional Video projects.
+- The paths were incorrectly pointing to \/images/projects/.../file.webp\ instead of the actual page bundle path \/projects/.../file.webp\.
+- Fixed a typo in the Live Wallpaper folder path (\one-plus-8t\ vs \oneplus-8t\).
+- Committed and pushed the fixes to \main\.
+
+
+## 2026-08-01: Fix Footer Social Links Font Size
+
+**Technical Decisions & Code Changes:**
+- The user noticed that the GITHUB, BLUESKY, etc. links on the left side of the desktop footer were rendering smaller than the copyright text on the right side.
+- Explicitly set \ont-size: 1em !important;\ for \.footer-left a\ inside the desktop media query in \ssets/scss/style.scss\ to ensure they match the exact computed size of their parent container (and thus match \.footer-right\).
+- Committed and pushed the changes to \main\.
+
+
+- The user additionally requested to decrease the overall text size of the desktop footer by 20%.
+- Modified the desktop media query in \ssets/scss/style.scss\ to scale \ont-size\ from \ .9em\ down to \ .72em\ for both \.footer-left\ and \.footer-right\.
+- Pushed this final tweak to \main\.
+
+
+- The user requested a final 10% increase to the desktop footer text size.
+- Updated the \ont-size\ in the desktop media query in \ssets/scss/style.scss\ to \ .792em\ (from \ .72em\).
+- Explicitly waited for the user's approval before committing and pushing the final fix to \main\.
+
+
+## 2026-08-02: Fix Padding & Margin Alignments
+
+**Technical Decisions & Code Changes:**
+- **Project Text Alignment (Mobile):** Removed \padding-left\ and \padding-right\ from \.project-text\ to prevent double padding issues on mobile. This ensures that the body text now aligns perfectly with the project titles and images inside \.project-content\.
+- **Navbar Edge Alignment:** Adjusted the mobile navbar so the RIRSC logo and the theme toggle sit perfectly flush against the interior padding of the navbar. Achieved by explicitly setting \margin: 0\ on \.navbar-left a\ (resolving a CSS specificity overwrite issue) and removing the inherited right margin on \#theme-toggle\.
+- The user requested we try a soft feathered blur on the navbar using a gradient mask, but we discarded it due to a known browser bug combining \ackdrop-filter\ with \mix-blend-mode: luminosity\.
+- **Commits:** Pushed the alignment fixes to \main\.
+
+
+## 2026-08-02: Mobile Navigation and Theme Updates
+- Fixed mobile menu wrapping issue on small screens (e.g., iPhone SE) by preventing wrapping.
+- Added smart active state highlighting for mobile menu categories.
+- Highlighted the current page title (h1) with the accent color on mobile to mimic the desktop sidebar behavior.
+- Changed the default theme from dark to light mode.
+
+
+## 2026-08-03: Mobile Menu Active State Fix
+
+### Technical Decisions & Code Changes
+- Fixed an issue where the active menu item in the mobile view (WORK, LAB, etc.) was visually rendering as gray instead of the intended accent color.
+- **HTML Fix**: Updated the active class logic in layouts/partials/header_navigation.html to use robust substring matching (in $.RelPermalink) so that sub-pages correctly highlight their parent category in the mobile menu.
+- **CSS Fix**: Discovered that a mix-blend-mode: luminosity rule on .navbar in ssets/scss/style.scss was completely stripping the color saturation of the mobile menu, forcing the active accent color to appear grayscale. Commented out this blend mode so colors render as intended.
+- **Misc**: Committed and pushed changes to the repository.
+
+### Next Steps
+- Await further user requests regarding UI tweaks or project updates.
+
+
+## 2026-08-03: Auto-formatter Fix and Light Theme Default
+
+### Technical Decisions & Code Changes
+- Discovered that the user's IDE auto-formatter was mangling ssets/scss/style.scss due to incompatibilities with Hugo's {{ ... }} syntax, which broke the SCSS compiler. Restored the file to its last working state.
+- **Settings Addition**: Created a .vscode/settings.json file to explicitly disable editor.formatOnSave for [scss] and [html] files in this workspace to prevent future breakage.
+- **Theme Logic Fix**: The default theme for new visitors (or those in private windows without localStorage) was still resolving to 'dark', despite colors.yml setting the default to light. Updated the JavaScript logic in static/js/theme-toggle.js to fallback to 'light' if no storage preference is found.
+- **Misc**: Committed and pushed changes to the repository.
+
+### Next Steps
+- Await further user requests.
+
+
+## 2026-08-03 (Part 2): Magic Leap Projects & Border Radius
+
+### Technical Decisions & Code Changes
+- Fixed a typo in a commented shortcode block in the Magic Leap Brand project that was crashing the Hugo compiler (an accidental % closing tag instead of >).
+- Extracted the layout from the ML Brand page and populated a new grid layout for the ML CES Feature Demo page using the available 6 assets.
+- Added a new 4px \order-radius\ to all \img\ and \ideo\ tags in \ssets/scss/style.scss\ for a polished, modern look.
+- Added 'ML Brand' and 'ML Feature Demo' links to the desktop sidebar menu, properly hooked up to the active URL highlighting logic.
+- Committed these changes locally, but deferred pushing to the remote repository as per user request.
+
+### Next Steps
+- Await user validation of the new Magic Leap pages and rounded corners before pushing.
+
+
+## 2026-08-03 (Part 3): Dark Theme Default & Push
+
+### Technical Decisions & Code Changes
+- User requested to revert the default theme back to dark. Updated data/colors.yml and static/js/theme-toggle.js back to dark defaults.
+- Included the user's manual adjustments: temporarily commenting out the unfinished ML projects from the navigation and works page.
+- Included the .quote element into the 4px order-radius rule in style.scss.
+- Committed and successfully pushed all changes to the remote repository to go live.
+
+### Next Steps
+- Await further instructions.
+
+
+## 2026-08-08: Media Loading Optimization
+- Discussed View Transitions API vs CSS animations for smoother page loads.
+- Implemented View Transitions API via meta tag.
+- Created new branch 'optimize-media-loading'.
+- Created Hugo render hook to automatically add loading='lazy' and dimensions to images.
+- Updated video shortcode to use aspect-ratio fallback.
+- Migrated raw HTML <img> tags in content to standard Markdown syntax.
+- Addressed multiple issues with Goldmark HTML parsing for inline shortcodes, forcing the shortcode and render hooks to output single-line HTML to prevent broken elements.
+- Added smooth CSS fade-in animations triggered by JS `onload` and `oncanplay` events for images and videos respectively, ensuring they remain hidden until fully buffered.
+- Implemented responsive grey skeleton placeholders (`.img-placeholder` and `.video-placeholder`) using the site's highlight background color to hold layout space during lazy-loading.
+- Addressed mobile overflow and aspect ratio layout bugs for placeholder blocks.
+- User validated the loading experience. Merged branch into main and pushed to remote.
+
+## 2026-08-08: Mobile Top Menu - Gradient Blur
+- Explored multiple iterations to improve the legibility of the mobile navigation text over image/video content.
+- Iteration 1: Simple linear gradient vignette drop shadow (too hard at the bottom).
+- Iteration 2: Complex scrim curve using mask-image for ease-in/ease-out.
+- Iteration 3: Tested `mix-blend-mode: difference` (brutalist approach) but discarded because it inverted brand colors unpredictably in Light Mode.
+- Iteration 4: Tested standard frosted glass blur (Option 1) but user preferred a softer bleed.
+- Final Solution: Implemented a 'Progressive Gradient Blur' by combining `backdrop-filter: blur(12px)` with a linear `mask-image` over the `.navbar::before` pseudo element.
+- Pushed the height of the blurred element to `300%` of the navbar height to create a deep, atmospheric fade that matches the visual language of the FOJ reference.
+- User validated the gradient blur. Merged branch into main and pushed to remote.
+- Removed default mobile `-webkit-tap-highlight-color` (blue flash) globally and replaced it with a custom `opacity: 0.7` active state for a more tactile, premium tap feel.
+
+## 2026-08-08: Media Layout Fixes & JS Audit
+- Fixed missing `ratio` properties for 14 different videos in the `lab` section by writing a Python script to automatically extract the exact pixel resolution of each video using `ffprobe` and injecting it into the markdown. This resolved the "squashed landscape placeholder" layout shift issue.
+- Updated `video.html` to trigger CSS fade-in animations on `onloadeddata` rather than `oncanplay` to prevent infinite grey boxes on aggressively throttling mobile browsers.
+- Conducted a comprehensive audit of all JavaScript usage on the site.
+- Created branch `refactor/remove-unused-js` and purged all deprecated/unused JS components including the Jumbotron, site search, analytics (Umami/Plausible), and social embeds (Commento, Cactus Chat, Fediverse).

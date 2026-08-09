@@ -353,3 +353,18 @@
 - Conducted a comprehensive audit of all JavaScript usage on the site.
 - Created branch `refactor/remove-unused-js` and purged all deprecated/unused JS components including the Jumbotron, site search, analytics (Umami/Plausible), and social embeds (Commento, Cactus Chat, Fediverse).
 - Fixed a layout shift on the `works` page where images wrapped in inline `<a>` tags caused the aspect-ratio placeholders to collapse to 0px height. Added `display: block` to the anchor tags and `width: 100%` globally to `.img-placeholder` and `.video-placeholder`.
+
+## 2026-08-09 - Layout, CSS Fixes, and Content Formatting
+
+### Technical Decisions & Code Changes
+- **Hugo Shortcode Fix**: Fixed syntax errors where `{{< grid %}}` was improperly mixed. Explained the difference between `{{< ... >}}` (raw HTML output) and `{{% ... %}}` (Markdown-processed output) shortcodes.
+- **CSS Grid Alignments**: Investigated layout gaps and updated `.grid-layout` in `style.scss` to use `align-items: start;` instead of `center;` to prevent uneven vertical spacing when columns are different heights.
+- **Mobile Separators**: Reinforced `.separator` visibility on mobile by adding `!important` to `display: none;` in `style.scss`, allowing for dynamic desktop spacing without breaking mobile layouts.
+- **Markdown Auto-Paragraph Fix**: Fixed an issue where Hugo's Markdown engine wrapped inline `<a>` tags with `<p>` tags (which inherently have top margins). Added a CSS rule `margin-top: 0;` to the first child of `.column` to prevent content from being pushed down.
+- **Image Placeholder Gaps**: Fixed grey placeholder gaps around tall images in wide layouts by updating the `image.html` shortcode to use `width: 100%;` instead of `max-width: 100%;`, forcing the images to stretch and fill their placeholders properly.
+- **Content Formatting**: Wrote and executed a Python script to compress multi-line column shortcode blocks into single lines across all project `index.md` files and the `works/index.md` file for better code readability.
+
+### Next Steps
+- Continue verifying grid alignment across different screen sizes.
+- Review and refine project markdown structures as needed.
+

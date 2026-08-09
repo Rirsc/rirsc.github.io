@@ -15,44 +15,26 @@ subtitle: "Visual Language"
 
 
 {{< col 2 empty >}}{{< /col >}}
-{{% col 8 %}}
-
-{{< image src="Quiet-orography_SiG_Cb.webp" alt="" >}}
-
-{{% /col %}}
+{{% col 8 %}}{{< image src="Quiet-orography_SiG_Cb.webp" alt="" >}}{{% /col %}}
 {{< col 2 empty >}}{{< /col >}}
 
 
 
 {{< col 2 empty >}}{{< /col >}}
-{{% col 8 %}}
-
-{{< image src="Quiet-orography_SiG_Ca-1.webp" alt="" >}}
-
-{{% /col %}}
+{{% col 8 %}}{{< image src="Quiet-orography_SiG_Ca-1.webp" alt="" >}}{{% /col %}}
 {{< col 2 empty >}}{{< /col >}}
 
 
 
 {{< col 2 empty >}}{{< /col >}}
-{{% col 8 %}}
-
-{{< image src="Quiet-orography_SiG_Cc.webp" alt="" >}}
-
-{{% /col %}}
+{{% col 8 %}}{{< image src="Quiet-orography_SiG_Cc.webp" alt="" >}}{{% /col %}}
 {{< col 2 empty >}}{{< /col >}}
 
 
 
-{{% col 4 %}}
-{{< video h264="SiG_Aa_medium_nosound.mp4" title="Title" muted="true" >}}
-{{% /col %}}
-{{% col 4 %}}
-{{< video h264="SiG_Ab_medium_nosound.mp4" title="Title" muted="true" >}}
-{{% /col %}}
-{{% col 4 %}}
-{{< video h264="SiG_Ac_medium_nosound.mp4" title="Title" muted="true" >}}
-{{% /col %}}
+{{% col 4 %}}{{< video h264="SiG_Aa_medium_nosound.mp4" title="Title" muted="true" >}}{{% /col %}}
+{{% col 4 %}}{{< video h264="SiG_Ab_medium_nosound.mp4" title="Title" muted="true" >}}{{% /col %}}
+{{% col 4 %}}{{< video h264="SiG_Ac_medium_nosound.mp4" title="Title" muted="true" >}}{{% /col %}}
 
 
 

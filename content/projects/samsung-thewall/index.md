@@ -18,78 +18,38 @@ As a contrast and complementation mutually, the content for the â€˜ambient modeâ
 <!-- {{< separator-small >}} -->
 
 {{% grid %}}
-{{% col 6 %}}
-
-{{< image src="Samsung_TheWall_003.webp" alt="" >}}
-
-{{% /col %}}
-{{% col 6 %}}
-
-{{< image src="Samsung_TheWall_004.webp" alt="" >}}
-
-{{% /col %}}
+{{% col 6 %}}{{< image src="Samsung_TheWall_003.webp" alt="" >}}{{% /col %}}
+{{% col 6 %}}{{< separator >}}{{< image src="Samsung_TheWall_004.webp" alt="" >}}{{% /col %}}
 
 
-{{% col 12 %}}
-{{< video h264="Samsung_TheWall_002.mp4" title="Title" muted="true" >}}
-{{% /col %}}
+{{% col 12 %}}{{< video h264="Samsung_TheWall_002.mp4" title="Title" muted="true" >}}{{% /col %}}
 
-{{% col 8 %}}
-
-{{< image src="Samsung_TheWall_007.webp" alt="" >}}
-
-{{% /col %}}
-{{% col 4 %}}
-
-{{< image src="Samsung_TheWall_006.webp" alt="" >}}
-
-{{% /col %}}
+{{% col 8 %}}{{< separator >}}{{< image src="Samsung_TheWall_007.webp" alt="" >}}{{% /col %}}
+{{% col 4 %}}{{< image src="Samsung_TheWall_006.webp" alt="" >}}{{% /col %}}
 
 
-{{% col 12 %}}
-
-{{< image src="Samsung_TheWall_008.webp" alt="" >}}
-
-{{% /col %}}
+{{% col 12 %}}{{< image src="Samsung_TheWall_008.webp" alt="" >}}{{% /col %}}
 
 
 {{< col 4 empty >}}{{< /col >}}
-{{% col 8 %}}
-
-{{< image src="Samsung_TheWall_009.webp" alt="" >}}
-
-{{% /col %}}
+{{% col 8 %}}{{< image src="Samsung_TheWall_009.webp" alt="" >}}{{% /col %}}
 
 
-{{% col 12 %}}
-
-{{< image src="Samsung_TheWall_011.webp" alt="" >}}
-
-{{% /col %}}
+{{% col 12 %}}{{< image src="Samsung_TheWall_011.webp" alt="" >}}{{% /col %}}
 
 {{< col 4 empty >}}{{< /col >}}
-{{% col 8 %}}
-
-{{< image src="Samsung_TheWall_012.webp" alt="" >}}
-
-{{% /col %}}
+{{% col 8 %}}{{< image src="Samsung_TheWall_012.webp" alt="" >}}{{% /col %}}
 
 {{< col 1 empty >}}{{< /col >}}
-{{% col 10 %}}
-{{< video h264="Samsung_TheWall_014.mp4" title="Title" muted="true" >}}{{% /col %}}
+{{% col 10 %}}{{< video h264="Samsung_TheWall_014.mp4" title="Title" muted="true" >}}{{% /col %}}
 {{< col 1 empty >}}{{< /col >}}
 
 {{< col 4 empty >}}{{< /col >}}
-{{% col 8 %}}
-
-{{< image src="Samsung_TheWall_016.webp" alt="" >}}
-
-{{% /col %}}
+{{% col 8 %}}{{< image src="Samsung_TheWall_016.webp" alt="" >}}{{% /col %}}
 
 
 {{< col 1 empty >}}{{< /col >}}
-{{% col 10 %}}
-{{< video h264="Samsung_TheWall_017.mp4" title="Title" muted="true" >}}{{% /col %}}
+{{% col 10 %}}{{< video h264="Samsung_TheWall_017.mp4" title="Title" muted="true" >}}{{% /col %}}
 {{< col 1 empty >}}{{< /col >}}
 
 

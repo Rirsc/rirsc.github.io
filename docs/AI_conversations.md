@@ -352,3 +352,4 @@
 - Updated `video.html` to trigger CSS fade-in animations on `onloadeddata` rather than `oncanplay` to prevent infinite grey boxes on aggressively throttling mobile browsers.
 - Conducted a comprehensive audit of all JavaScript usage on the site.
 - Created branch `refactor/remove-unused-js` and purged all deprecated/unused JS components including the Jumbotron, site search, analytics (Umami/Plausible), and social embeds (Commento, Cactus Chat, Fediverse).
+- Fixed a layout shift on the `works` page where images wrapped in inline `<a>` tags caused the aspect-ratio placeholders to collapse to 0px height. Added `display: block` to the anchor tags and `width: 100%` globally to `.img-placeholder` and `.video-placeholder`.

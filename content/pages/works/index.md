@@ -13,6 +13,7 @@ type: "works"
 }
 /* For links inside the grid layout */
 .grid-layout a {
+display: block;
 text-decoration: none;
 color: var(--default_fg); /* Use the default foreground color */
 }

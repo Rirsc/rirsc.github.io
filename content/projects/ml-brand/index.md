@@ -7,7 +7,7 @@ subtitle: "Brand"
 {{% project-text %}}
 <p>At Magic Leap, my work spans two disciplines: Product Design and Brand. I designed spatial interfaces and 3D experiences for AR glasses as well as worked on identity, art direction, editorial or web design.</p>
 
-<p>As Senior Designer, this page brings together a selection of the brand work created: visual systems, brand assets and materials designed to give the company a clear and consistent presence, in print and online.</p>
+<p>This page brings together a selection of the brand work created: visual systems, brand assets and materials designed to give the company a clear and consistent presence, in print and online.</p>
 
 {{% /project-text %}}
 

@@ -548,6 +548,7 @@ body.layout-wide #contentContainer #content {
 /* Desktop Lateral Menu Additions */
 @media (min-width: 1024px) {
     .navbar {
+        box-sizing: border-box;
         width: 250px;
         height: 100vh;
         flex-direction: column;
@@ -561,6 +562,10 @@ body.layout-wide #contentContainer #content {
         -webkit-backdrop-filter: none;
         background-blend-mode: normal;
         mix-blend-mode: normal;
+        
+        &::before {
+            display: none;
+        }
 
         /* Fluid typography scale for the sidebar */
         font-size: clamp(12px, 1.6vh, 16px);
@@ -745,6 +750,11 @@ footer .footer-left {
 footer .footer-right {
     margin-left: auto;
     white-space: nowrap;
+}
+
+.sidebar-footer footer {
+    margin-bottom: 0;
+    margin-top: 0;
 }
 
 
@@ -1976,8 +1986,8 @@ video {
     max-width: var(--narrow-width);
     margin-left: auto;
     margin-right: auto;
-    margin-top: 75px;
-    margin-bottom: 75px;
+    // margin-top: 75px;
+    // margin-bottom: 75px;
     /* padding-left/right removed to align with .project-title-col */
 }
 
@@ -2020,6 +2030,17 @@ video {
     grid-template-columns: repeat(12, 1fr); /* 12-column grid system */
     gap: 20px; /* Optional: add space between grid items */
     align-items: start; /* Align all items in the row to the top */
+  }
+
+  .grid-layout a {
+    display: block;
+    text-decoration: none;
+    color: var(--default_fg);
+    
+    &:hover, &:focus, &:active {
+        color: var(--default_fg);
+        background-color: transparent;
+    }
   }
   
   .column { 
@@ -2296,7 +2317,7 @@ video {
         margin-right: auto;
         padding-left: 0;
         padding-right: 0;
-        margin-bottom: 75px;
+        margin-bottom:  $margin * 2;
     }
 
     body.layout-wide .project-content > .project-title-col + .project-text {

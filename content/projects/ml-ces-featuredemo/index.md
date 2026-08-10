@@ -1,6 +1,6 @@
 ---
 title: "Magic Leap"
-subtitle: "CES Feature Demo"
+subtitle: "Feature Demo"
 ---
 
 

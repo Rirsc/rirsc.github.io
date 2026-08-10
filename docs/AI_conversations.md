@@ -368,3 +368,18 @@
 - Continue verifying grid alignment across different screen sizes.
 - Review and refine project markdown structures as needed.
 
+
+## 2026-08-10 - CSS Refinements and Grid Spacing Fixes
+
+### Technical Decisions & Code Changes
+- **Navbar Height Overflow**: Fixed a bug where the desktop sidebar was slightly exceeding `100vh` and triggering an unnecessary scrollbar. Added `box-sizing: border-box` to `.navbar` to include its 53px of vertical padding within the `100vh` limit, and stripped the 24px `margin-bottom` from the `.sidebar-footer footer` so the content sits flush.
+- **Infinite Mobile Scroll Bug**: Resolved a bug causing infinite scrolling on desktop. The `.navbar::before` pseudo-element (which was used for a glass blur mask and set to `height: 300%`) was hidden on desktop via `backdrop-filter: none`, but its invisible 300% height was still forcing the scrollable container to stretch out to `300vh`. Added `display: none` to the pseudo-element inside the desktop media query.
+- **Works Page Typography**: Appended the external link arrow (`↗`) directly to the "Samsung Sero" project title in `works/index.md` to ensure visual consistency with other external links across the site.
+- **Mobile Grid Gaps**: Debugged an issue where the vertical gaps between stacked project images were inconsistent on mobile (e.g., small 24px gap between some projects, massive 40px gaps between others).
+  - Identified the root cause: Several full-width spacer columns (`{{% col 12 %}}`) were missing the `empty` keyword in the markdown. Because they lacked the `.empty` class (which is hidden on mobile via `display: none`), CSS Grid was rendering them as invisible 0-height rows, which doubled the grid gap to 40px (`20px` above + `20px` below).
+  - Added the `empty` keyword to all full-width spacer columns in `works/index.md`.
+- **Markdown P-Tag Wrapping**: Standardized the Markdown structure in `works/index.md` by ensuring all `{{% col %}}` shortcodes were written on a single line. A multi-line block for "Xiaomi KS3 & K11R" had been forcing Hugo's Goldmark parser to wrap its contents in `<p>` tags, introducing unintended margins compared to the other items.
+- **CSS Migration**: Cleaned up `works/index.md` by migrating the inline `<style>` block (which styled `.grid-layout a` links) directly into `style.scss` for better global maintainability and to prevent FOUC/override conflicts.
+
+### Next Steps
+- Continue refining layouts and adding new works.

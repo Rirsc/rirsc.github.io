@@ -13,13 +13,30 @@ type: "works"
 {{% grid %}}
 
 
+<!-- 
+{{< col 2 empty >}}{{< /col >}}
+{{% col 8 only-desktop %}}<a href="/projects/mlxgl">{{< image src="MLxGL_Landscape.png" alt="Google X Magic Leap" >}}<h5 style="text-align: right;">Google x Magic Leap</h5></a>{{% /col %}}
+{{% col 8 only-mobile %}}<a href="/projects/mlxgl">{{< image src="MLxGL_Square.png" alt="Google X Magic Leap" >}}<h5 style="text-align: right;">Google x Magic Leap</h5></a>{{% /col %}}
+{{< col 2 empty >}}{{< /col >}} 
+
+{{% col 12 empty %}}{{< separator >}}{{% /col %}}
+-->
+
+
+
 {{% col 6 %}}<a href="/projects/ml-brand">{{< image src="ML_Optics_Stack_Bottom_Collapsed_Meteorite-80.png" alt="Magic Leap" >}}<h5 style="text-align: right;">Magic Leap Brand</h5></a>{{% /col %}}
 
 
 {{% col 6 %}}{{< separator >}}<a href="/projects/xiaomi-ks3k11r">{{< image src="XIA_05_Square.webp" alt="Xiaomi KS3 & K11R" >}}<h5 style="text-align: right;">Xiaomi KS3 & K11R</h5></a>{{% /col %}}
 
 
+
 {{% col 12 empty %}}{{< separator >}}{{% /col %}}
+
+
+
+
+
 
 {{< col 1 empty >}}{{< /col >}}
 {{% col 10 %}}<a href="/projects/samsung-thewall">{{< image src="Samsung_TheWall_001.webp" alt="XIA 8" >}}<h5 style="text-align: right;">Samsung The Wall</h5></a>{{% /col %}}
@@ -30,8 +47,11 @@ type: "works"
 
 
 
-{{% col 5 %}}{{< separator >}}<a href="/projects/ml-ces-featuredemo">{{< image src="ml-ces-featuredemo-01-02-square.webp" alt="Magic Leap CES Feature Demo" >}}<h5 style="text-align: right;">Magic Leap Feature Demo</h5></a>{{% /col %}}
-{{% col 7 %}}<a href="https://onformative.com/work/samsung-sero/" target="_blank">{{< image src="samsung_sero_hero.webp" alt="Samsung Sero" >}}<h5 style="text-align: right;">Samsung Sero↗</h5></a>{{% /col %}}
+
+{{% col 6 %}}{{< separator >}}<a href="/projects/ml-ces-featuredemo">{{< image src="ml-ces-featuredemo-01-02-square.webp" alt="Magic Leap CES Feature Demo" >}}<h5 style="text-align: right;">Magic Leap Feature Demo</h5></a>{{% /col %}}
+{{< col 1 empty >}}{{< /col >}}
+{{% col 5 %}}<a href="https://onformative.com/work/samsung-sero/" target="_blank">{{< image src="samsung_sero_hero.webp" alt="Samsung Sero" >}}<h5 style="text-align: right;">Samsung Sero↗</h5></a>{{% /col %}}
+
 
 {{% col 12 empty %}}{{< separator >}}{{% /col %}}
 

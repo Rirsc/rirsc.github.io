@@ -383,3 +383,15 @@
 
 ### Next Steps
 - Continue refining layouts and adding new works.
+
+## 2026-08-17
+
+**Goal**: Update the works page to feature responsive layouts for the MLxGL project and switch the default site theme to light.
+
+**Technical Decisions & Changes**:
+- **Works Page Layout**: Configured responsive shortcodes in content/pages/works/index.md for the Google x Magic Leap project. Reused existing .only-desktop, .only-mobile, and .empty utility CSS classes through the Hugo grid column shortcode ({{% col 8 only-desktop %}}) to gracefully toggle between the landscape image on desktop and the square image on mobile.
+- **Theme Default**: Switched the default theme configuration from 'dark' to 'light' in data/colors.yml.
+- **Theme Toggle Script**: Updated static/js/theme-toggle.js to initialize the document with the 'light' theme as the default fallback instead of 'dark' and adjusted local storage rollback logic.
+
+**Next Steps**:
+- Changes are fully committed and pushed to the repository.

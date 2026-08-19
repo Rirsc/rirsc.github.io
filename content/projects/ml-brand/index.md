@@ -49,14 +49,6 @@ subtitle: "Brand"
 
 
 
-
-
-
-
-
-
-
-
 {{% col 6 %}}{{< separator >}}{{< image src="ml-brand-renders-04.webp" alt="" >}}{{% /col %}}
 {{% col 6 %}}{{< image src="ml-brand-renders-05.webp" alt="" >}}{{% /col %}}
 

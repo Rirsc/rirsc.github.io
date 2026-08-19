@@ -12,11 +12,15 @@
 
 
             <div id="contentContainer">
-                <div id="content">
-                    <main>
-                        {{- block "main" . }}{{- end }}
-                    </main>
-                </div>
+                {{ if and .IsHome (eq .Site.Params.homeMode "work") }}
+                    {{- block "main" . }}{{- end }}
+                {{ else }}
+                    <div id="content">
+                        <main>
+                            {{- block "main" . }}{{- end }}
+                        </main>
+                    </div>
+                {{ end }}
                 {{- partial "footer.html" . -}}
             </div>
         </div>

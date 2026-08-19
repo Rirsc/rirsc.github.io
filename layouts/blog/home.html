@@ -1,0 +1,6 @@
+{{ define "main" }}
+    {{ $postsDir := .Site.Params.Posts | default (slice "posts" "post") }}
+    {{ $allPostsList := where (where site.RegularPages "Section" "in" $postsDir) "Section" "!=" "" }}
+    {{- partial "showcase.html" . -}}
+    {{- partial "home_post_list_expanded.html" . -}}
+{{ end }}

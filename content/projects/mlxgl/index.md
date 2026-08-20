@@ -14,14 +14,9 @@ subtitle: "Android XR"
 
 {{% grid %}}
 
-{{< col 1 empty >}}{{< /col >}}
-{{% col 4 %}}{{< video h264="mlxgl-glimmer-01.mp4" muted="true" >}}{{% /col %}}
 {{< col 2 empty >}}{{< /col >}}
-{{% col 4 %}}{{< separator >}}{{< video h264="mlxgl-glimmer-02.mp4" muted="true" >}}{{% /col %}}
-{{< col 1 empty >}}{{< /col >}}
-
-{{% col 12 %}}{{< separator >}}{{% /col %}}
-
+{{% col 8 %}}{{< video h264="mlxgl-glimmer-03.mp4" muted="true" >}}{{% /col %}}
+{{< col 2 empty >}}{{< /col >}}
 
 {{% /grid %}}
 

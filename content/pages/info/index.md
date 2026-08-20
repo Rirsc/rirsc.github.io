@@ -10,32 +10,9 @@ showdate: false
 
 Ey there stranger. Ricardo here, **welcome to my abode :)**
 
-I’m an industrial design engineer with a focus on 3D digital and interactive works. Passionate about blending aesthetics and functionality, my projects range from 3D animation to interactive installations and coding. Currently, I’m contributing to **spatial computing prototypes at Magic Leap,** shaping immersive experiences at the forefront of XR technology.
+I’m an industrial design engineer with a focus on digital and interactive works. Passionate about blending aesthetics and functionality, my projects range from 3D animation to interactive installations and coding. Currently, I’m contributing to **spatial computing prototypes at Google through Magic Leap,** shaping immersive experiences at the forefront of XR technology. For a deeper dive into my career path you can take a look at my [resume](https://drive.google.com/file/d/1eiYMwUO__KxkMfDSiAeRyc9YUY3exAdC/view?usp=sharing) 
 
 **Beyond work,** I find joy in  [music,](/pages/etc/gigs/) boardgames&rolegames, comix, design, films and riding my bike around forests. Playing with technology and exploring creative ideas keeps me inspired and always ready for new ways to expand my knowledge.
-
-
-<!-- {{% grid %}}
-{{% col 4 %}}
-
-{{< image src="Rirsc-Pet.webp" alt="" >}}
-
-<figcaption style="text-align: center; font-size: 0.875em; margin-top: 0.5em;">As seen online</figcaption>
-{{% /col %}}
-
-{{% col 4 %}}
-
-{{< image src="Rirsc-LinkedIn.webp" alt="" >}}
-
-<figcaption style="text-align: center; font-size: 0.875em; margin-top: 0.5em;">As seen on LinkedIn</figcaption>
-{{% /col %}}
-{{% col 4 %}}
-
-{{< image src="Rirsc-Bluesky.webp" alt="" >}}
-
-<figcaption style="text-align: center; font-size: 0.875em; margin-top: 0.5em;">As seen online II</figcaption>
-{{% /col %}}
-{{% /grid %}} -->
 
 
 

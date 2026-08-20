@@ -1,13 +1,13 @@
 ---
 title: "Google x Magic Leap"
-subtitle: "Android XR"
+subtitle: "Interaction Prototypes"
 ---
 
 
 {{% project-text %}}
-<p>Since the ------- from Magic Leap with Google, our entire product design team was -------</p>
+<p>Since the partnership between Magic Leap and Google, I joined as a Partner Service Provider. I explored speculative UX concepts for future design systems, built interaction prototypes and helped explaining externally what its coming next.</p>
 
-<p>This is a small selection of what I help with, mostly focused on my motion design skills?.</p>
+<p>The following is a small selection of the public work I helped with, focused on showcasing some of the internal work developed, which I will be releasing as it goes public.</p>
 
 {{% /project-text %}}
 
@@ -25,8 +25,8 @@ subtitle: "Android XR"
 
 {{% project-text %}}
 <h2>The Android Show</h2>
-<h3>Visual development</h3>
-<p>For the Android show, we helped the Marketing Team to showcase what we are building ...........Helping ..... these two websites. This websitesssssssssssssssssss</p>
+<h3>Assets</h3>
+<p>For Google I/O, we prepared a wide range of assets, published and used in on-site presentations to showcase upcoming features.</p>
 {{% /project-text %}}
 
 
@@ -38,8 +38,8 @@ subtitle: "Android XR"
 {{< col 1 empty >}}{{< /col >}}
 
 
-{{< col 1 empty >}}{{< /col >}}
-{{% col 10 %}}{{< video h264="mlxgl-tas-01.mp4" muted="true" >}}{{% /col %}}
+{{< col 3 empty >}}{{< /col >}}
+{{% col 8 %}}{{< video h264="mlxgl-tas-01.mp4" muted="true" >}}{{% /col %}}
 {{< col 1 empty >}}{{< /col >}}
 
 
@@ -52,28 +52,14 @@ subtitle: "Android XR"
 {{% col 8 %}}{{< video h264="mlxgl-tas-06.mp4" muted="true" >}}{{% /col %}}
 {{< col 3 empty >}}{{< /col >}}
 
-
-{{< col 1 empty >}}{{< /col >}}
-{{% col 10 %}}{{< video h264="mlxgl-tas-07.mp4" muted="true" >}}{{% /col %}}
-{{< col 1 empty >}}{{< /col >}}
-
-
-
-
-
-{{% col 12 %}}{{< separator >}}{{% /col %}}
-
-
-
 {{% /grid %}}
-
 
 
 
 {{% project-text %}}
 <h2>AURA</h2>
 <h3>Visual development</h3>
-<p>FALL 2026 NDA! Explorations on advanced and complex UX systems for Android XR</p>
+<p>Each device has its own specifications, yet all should feel cohesive under the same design system. For the release of AURA XReal, we explored UX behavior further to improve system usability and make it easier for the user, while setting new paradigms that feel intuitive.</p>
 {{% /project-text %}}
 
 
@@ -101,7 +87,7 @@ subtitle: "Android XR"
 {{% project-text %}}
 <h2>R&D</h2>
 <h3>Visual development</h3>
-<p>Some research into blaaaabli. Is this possible due to NDA? ....</p>
+<p>The vast majority of the work is done through constant iterations. Here, there are just a few of the takes that weren't selected yet, but they hold those approaches that emerge to the surface.</p>
 {{% /project-text %}}
 
 

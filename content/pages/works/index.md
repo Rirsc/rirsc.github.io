@@ -14,13 +14,21 @@ type: "works"
 
 
 
+{{< col 2 empty >}}{{< /col >}}
+{{% col 8 only-desktop %}}{{< image src="MLxGL_Landscape.png" alt="Google & Magic Leap" >}}<h5 style="color:var(--default_dim_fg); text-align: right; font-style: italic;">Google & Magic Leap (Soon)</h5>{{% /col %}}
+{{% col 8 only-mobile %}}{{< image src="MLxGL_Square.png" alt="Google & Magic Leap" >}}<h5 style="color:var(--default_dim_fg); text-align: right; font-style: italic;">Google & Magic Leap (Soon)</h5>{{% /col %}}
+{{< col 2 empty >}}{{< /col >}} 
+
+{{% col 12 empty %}}{{< separator >}}{{% /col %}} 
+
+
+
 <!-- {{< col 2 empty >}}{{< /col >}}
 {{% col 8 only-desktop %}}<a href="/projects/mlxgl">{{< image src="MLxGL_Landscape.png" alt="Google X Magic Leap" >}}<h5 style="text-align: right;">Google x Magic Leap</h5></a>{{% /col %}}
 {{% col 8 only-mobile %}}<a href="/projects/mlxgl">{{< image src="MLxGL_Square.png" alt="Google X Magic Leap" >}}<h5 style="text-align: right;">Google x Magic Leap</h5></a>{{% /col %}}
 {{< col 2 empty >}}{{< /col >}} 
 
 {{% col 12 empty %}}{{< separator >}}{{% /col %}}  -->
-
 
 
 

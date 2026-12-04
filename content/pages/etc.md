@@ -14,6 +14,7 @@ A vault to store the remaining pages until I figure out a better way to organize
 [Gigs](/pages/etc/gigs)<br>
 [Books](/pages/etc/books)<br>
 [Quotes](/quotes)<br>
+<!-- [Gallery](/gallery/)<br> -->
 [Digital Love](/pages/etc/digital-love)<br>
 [AI Generators](/posts/23/231129_ai-image-generators/)<br>
 <span style="color:var(--default_dim_fg);">Games</span><br>

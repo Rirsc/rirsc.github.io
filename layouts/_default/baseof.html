@@ -5,7 +5,7 @@
 
     {{- partial "head.html" . -}}
     {{- partial "build_assets.html" . -}}
-    <body class="{{ if or (and .IsHome (eq .Site.Params.homeMode "work")) (eq .RelPermalink "/pages/works/") (hasPrefix .RelPermalink "/projects/") (hasPrefix .RelPermalink "/quotes/") }}layout-wide{{ end }}">
+    <body class="{{ if or (and .IsHome (eq .Site.Params.homeMode "work")) (eq .RelPermalink "/pages/works/") (hasPrefix .RelPermalink "/projects/") (hasPrefix .RelPermalink "/quotes/") (hasPrefix .RelPermalink "/gallery/") }}layout-wide{{ end }}">
 
         <div id="baseContainer">
             {{- partial "header.html" . -}}

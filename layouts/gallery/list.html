@@ -1,0 +1,89 @@
+{{ define "main" }}
+
+{{ $galleryItems := slice }}
+{{ range $image := .Resources.ByType "image" }}
+    {{ $takenAt := "" }}
+    {{ $sortKey := printf "0000|%s" $image.Name }}
+    {{ with $image.Exif }}
+        {{ if gt .Date.Year 1 }}
+            {{ $takenAt = .Date }}
+            {{ $sortKey = printf "%s|%s" ($takenAt.Format "2006-01-02T15:04:05") $image.Name }}
+        {{ end }}
+    {{ end }}
+    {{ $galleryItems = $galleryItems | append (dict "image" $image "takenAt" $takenAt "sortKey" $sortKey) }}
+{{ end }}
+{{ $galleryItems = sort $galleryItems "sortKey" "desc" }}
+
+{{ $layoutScratch := newScratch }}
+{{ $layoutScratch.Set "pairCount" 0 }}
+
+<section class="gallery">
+    {{ with .Content }}
+        {{ . }}
+    {{ end }}
+
+    {{ if $galleryItems }}
+    <div class="gallery-grid grid-layout">
+        {{ range $i, $item := $galleryItems }}
+            {{ $isFullRow := index (shuffle (slice true false false false)) 0 }}
+            {{ $marginTop := 0 }}
+            {{ $width := 5 }}
+            {{ $offset := 0 }}
+            {{ $remainder := 0 }}
+
+            {{ if $isFullRow }}
+                {{ $marginTop = index (shuffle (slice 0 4 8 12)) 0 }}
+                {{ $layoutScratch.Set "pairCount" 0 }}
+                {{ $offset = index (shuffle (slice 1 2 3 4 5 6)) 0 }}
+                {{ $remainder = sub 12 (add $width $offset) }}
+            {{ else }}
+                {{ $pairCount := $layoutScratch.Get "pairCount" }}
+                {{ if eq $pairCount 0 }}
+                    {{ $leftIsHigher := index (shuffle (slice true false)) 0 }}
+                    {{ $layoutScratch.Set "leftIsHigher" $leftIsHigher }}
+                    {{ if $leftIsHigher }}
+                        {{ $marginTop = index (shuffle (slice 0 2 4)) 0 }}
+                    {{ else }}
+                        {{ $marginTop = index (shuffle (slice 10 12 14)) 0 }}
+                    {{ end }}
+                    {{ $offset = index (shuffle (slice 0 1 2)) 0 }}
+                    {{ $layoutScratch.Set "firstOffset" $offset }}
+                    {{ $layoutScratch.Set "pairCount" 1 }}
+                {{ else }}
+                    {{ $leftIsHigher := $layoutScratch.Get "leftIsHigher" }}
+                    {{ if $leftIsHigher }}
+                        {{ $marginTop = index (shuffle (slice 10 12 14)) 0 }}
+                    {{ else }}
+                        {{ $marginTop = index (shuffle (slice 0 2 4)) 0 }}
+                    {{ end }}
+                    {{ $firstOffset := $layoutScratch.Get "firstOffset" }}
+                    {{ if eq $firstOffset 0 }}
+                        {{ $offset = index (shuffle (slice 0 1 2)) 0 }}
+                    {{ else if eq $firstOffset 1 }}
+                        {{ $offset = index (shuffle (slice 0 1)) 0 }}
+                    {{ else }}
+                        {{ $offset = 0 }}
+                    {{ end }}
+                    {{ $layoutScratch.Set "pairCount" 0 }}
+                {{ end }}
+            {{ end }}
+
+            {{ if gt $offset 0 }}
+                <div class="column column-{{ $offset }} empty"></div>
+            {{ end }}
+
+            <article class="gallery-item column column-{{ $width }}" style="margin-top: {{ $marginTop }}rem;">
+                <img src="{{ $item.image.RelPermalink }}" width="{{ $item.image.Width }}" height="{{ $item.image.Height }}" alt="" loading="lazy" decoding="async" onload="this.classList.add('loaded')" />
+            </article>
+
+            {{ if gt $remainder 0 }}
+                <div class="column column-{{ $remainder }} empty"></div>
+            {{ end }}
+        {{ end }}
+    </div>
+    {{ else }}
+    <p class="gallery-empty">Photos added to the gallery folder will appear here after the next site build.</p>
+    {{ end }}
+</section>
+
+{{ end }}

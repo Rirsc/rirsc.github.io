@@ -395,3 +395,18 @@
 
 **Next Steps**:
 - Changes are fully committed and pushed to the repository.
+
+## 2026-12-04: Planning an Image Gallery
+
+**Discussion**:
+- Explained how the quotes section is generated: Hugo content files, a custom list template, pagination, and SCSS grid styling.
+- Implemented `/gallery/` as a Hugo section bundle that automatically discovers bundled image files and renders a responsive Instagram-style grid.
+- Gallery cards display and sort by embedded EXIF capture date (newest first); images without EXIF dates appear afterward in deterministic filename order.
+- Added Gallery links to the ETC landing page and navigation, and made the gallery use the wide layout.
+- Verified a Hugo build, rendering with an image without EXIF metadata, and rendering/display of a synthetic EXIF capture date.
+- Moved five downloaded photos from `layouts/gallery/` into `content/gallery/` after Hugo attempted to parse the image files as templates; confirmed the images render with their EXIF dates and the build succeeds.
+- Future gallery photos belong in `content/gallery/`, alongside `_index.md`; keep templates in `layouts/gallery/`.
+- Removed photo click-throughs, visible dates, and the Gallery heading. Refined the desktop gallery to match the Quotes grid: randomized 5-column tiles, occasional offset single tiles, empty spacer columns, and paired images with contrasting vertical margins. Mobile hides empty spacers and resets image margins so photos remain full-width and vertically stacked. Verified the build and browser rendering.
+
+## 2026-12-05: Hiding Gallery Links
+- Hid Gallery from the ETC landing page and desktop navigation while keeping the `/gallery/` page available by direct URL.

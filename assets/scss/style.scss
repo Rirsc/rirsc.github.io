@@ -2298,6 +2298,33 @@ video {
  .color-6 { border-color: var(--quote-7);   }
  .color-7 { border-color: var(--quote-8);   }    
 
+ .gallery-item {
+     min-width: 0;
+     overflow: hidden;
+ }
+
+ .gallery-item img {
+     display: block;
+     width: 100%;
+     height: auto;
+     opacity: 0;
+     transition: opacity 0.4s ease-in-out;
+ }
+
+ .gallery-item img.loaded {
+     opacity: 1;
+ }
+
+ @media (max-width: 768px) {
+     .gallery-item {
+         margin-top: 0 !important;
+     }
+ }
+
+ .gallery-empty {
+     color: var(--default_dim_fg);
+ }
+
 /* Project Header Distribution */
 @media (min-width: 769px) {
     body.layout-wide .project-content {

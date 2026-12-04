@@ -1,4 +1,4 @@
-default: light  # light
+default: dark  # light
 auto_switch: false  # set to true to respect the user preference
 dark:
   bg: '#131314'  # main site background
@@ -10,7 +10,7 @@ dark:
   stroke: '#a2aab3'  # stroke/border color used mostly in the icon menu tooltip
   accent: '#edb6ab'  # pervasive accent color
   sidebar:
-    bg: '#34363b'  # sidebar background
+    bg: '#0d0d0d'  # sidebar background
     fg: 'white'  # sidebar font color
 
 light:
@@ -23,5 +23,5 @@ light:
   stroke: '#40403e'
   accent: '#f95b05'
   sidebar:
-    bg: '#e6e6e6'
+    bg: '#d9d9d9'
     fg: '#121211'

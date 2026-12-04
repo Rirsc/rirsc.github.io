@@ -16,6 +16,18 @@ color: var(--default_fg);
 
 ## 2026
 
+#### November
+
+Magic Pony Productions + Caro Kann <span style="color:var(--default_dim_fg);">Sala Upload</span>  
+Charnego + Sheer Calm <span style="color:var(--default_dim_fg);">Casal La Cosa Nostra</span>  
+
+#### October
+
+Los Sara Fontan <span style="color:var(--default_dim_fg);">L'Auditori</span>  
+Office John + Nashpaints <span style="color:var(--default_dim_fg);">El Pumarejo</span>  
+Dj Rush <span style="color:var(--default_dim_fg);">Höhle</span>  
+Uzimoto + Gelbart + Ultra Violet <span style="color:var(--default_dim_fg);">idvd.ogh</span>  
+
 #### July
 
 Able Noise + Dog Sneeze <span style="color:var(--default_dim_fg);">Westgermany</span>  

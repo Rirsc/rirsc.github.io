@@ -40,27 +40,27 @@
   }
 
   function toggleTheme() {
-    var current = document.documentElement.getAttribute('data-theme') || 'light';
-    var next = current === 'light' ? 'dark' : 'light';
+    var current = document.documentElement.getAttribute('data-theme') || 'dark';
+    var next = current === 'dark' ? 'light' : 'dark';
     setTheme(next);
   }
 
   window.toggleTheme = toggleTheme;
 
   // Immediately apply the theme to prevent flash of incorrect theme
-  var initialTheme = storageGet() || 'light';
+  var initialTheme = storageGet() || 'dark';
   document.documentElement.setAttribute('data-theme', initialTheme);
   storageSet(initialTheme);
 
   // Initialize icon and rest of the theme state on DOMContentLoaded.
   document.addEventListener('DOMContentLoaded', function () {
-    setTheme(storageGet() || 'light');
+    setTheme(storageGet() || 'dark');
   });
 
   // Optional: roll localStorage back to light when the user leaves the page.
   if (rollbackLocalOnUnload) {
     window.addEventListener('beforeunload', function () {
-      try { localStorage.setItem('theme', 'light'); } catch (e) { }
+      try { localStorage.setItem('theme', 'dark'); } catch (e) { }
     });
   }
 

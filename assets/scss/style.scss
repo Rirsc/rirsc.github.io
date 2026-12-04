@@ -556,8 +556,13 @@ body.layout-wide #contentContainer #content {
         padding: 40px 24px;
         /* border-right removed as requested */
         
-        /* Remove blur for desktop */
-        background-color: var(--default_bg);
+        /* Remove blur for desktop 
+        background-color: var(--default_bg);*/
+
+        /* Rirsc testeando menu color */
+        background-color: var(--default_sidebar_bg);
+
+
         backdrop-filter: none;
         -webkit-backdrop-filter: none;
         background-blend-mode: normal;

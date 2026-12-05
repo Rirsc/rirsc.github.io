@@ -1,0 +1,120 @@
+{{- $page := .page -}}
+{{- $yearPages := .yearPages -}}
+{{- $galleryItems := slice -}}
+{{- range $image := $page.Resources.ByType "image" -}}
+    {{- $sortKey := printf "0000|%s" $image.Name -}}
+    {{- with $image.Exif -}}
+        {{- if gt .Date.Year 1 -}}
+            {{- $sortKey = printf "%s|%s" (.Date.Format "2006-01-02T15:04:05") $image.Name -}}
+        {{- end -}}
+    {{- end -}}
+    {{- $galleryItems = $galleryItems | append (dict "image" $image "sortKey" $sortKey) -}}
+{{- end -}}
+{{- $galleryItems = sort $galleryItems "sortKey" "desc" -}}
+
+{{- $currentIndex := -1 -}}
+{{- range $i, $yearPage := $yearPages -}}
+    {{- if eq $yearPage.RelPermalink $page.RelPermalink -}}
+        {{- $currentIndex = $i -}}
+    {{- end -}}
+{{- end -}}
+
+<section class="gallery">
+    {{- if $galleryItems }}
+        {{- $layoutScratch := newScratch }}
+        {{- $layoutScratch.Set "pairCount" 0 }}
+        <div class="gallery-grid grid-layout">
+            {{- range $i, $item := $galleryItems }}
+                {{- $isFullRow := index (shuffle (slice true false false false)) 0 }}
+                {{- $marginTop := 0 }}
+                {{- $width := 5 }}
+                {{- $offset := 0 }}
+                {{- $remainder := 0 }}
+
+                {{- if $isFullRow }}
+                    {{- $marginTop = index (shuffle (slice 0 4 8 12)) 0 }}
+                    {{- $layoutScratch.Set "pairCount" 0 }}
+                    {{- $offset = index (shuffle (slice 1 2 3 4 5 6)) 0 }}
+                    {{- $remainder = sub 12 (add $width $offset) }}
+                {{- else }}
+                    {{- $pairCount := $layoutScratch.Get "pairCount" }}
+                    {{- if eq $pairCount 0 }}
+                        {{- $leftIsHigher := index (shuffle (slice true false)) 0 }}
+                        {{- $layoutScratch.Set "leftIsHigher" $leftIsHigher }}
+                        {{- if $leftIsHigher }}
+                            {{- $marginTop = index (shuffle (slice 0 2 4)) 0 }}
+                        {{- else }}
+                            {{- $marginTop = index (shuffle (slice 10 12 14)) 0 }}
+                        {{- end }}
+                        {{- $offset = index (shuffle (slice 0 1 2)) 0 }}
+                        {{- $layoutScratch.Set "firstOffset" $offset }}
+                        {{- $layoutScratch.Set "pairCount" 1 }}
+                    {{- else }}
+                        {{- $leftIsHigher := $layoutScratch.Get "leftIsHigher" }}
+                        {{- if $leftIsHigher }}
+                            {{- $marginTop = index (shuffle (slice 10 12 14)) 0 }}
+                        {{- else }}
+                            {{- $marginTop = index (shuffle (slice 0 2 4)) 0 }}
+                        {{- end }}
+                        {{- $firstOffset := $layoutScratch.Get "firstOffset" }}
+                        {{- if eq $firstOffset 0 }}
+                            {{- $offset = index (shuffle (slice 0 1 2)) 0 }}
+                        {{- else if eq $firstOffset 1 }}
+                            {{- $offset = index (shuffle (slice 0 1)) 0 }}
+                        {{- else }}
+                            {{- $offset = 0 }}
+                        {{- end }}
+                        {{- $layoutScratch.Set "pairCount" 0 }}
+                    {{- end }}
+                {{- end }}
+
+                {{- if gt $offset 0 }}
+                    <div class="column column-{{ $offset }} empty"></div>
+                {{- end }}
+
+                {{- $image := $item.image }}
+                {{- $src := $image.RelPermalink }}
+                {{- $srcSet := slice }}
+                {{- if gt $image.Width 480 }}
+                    {{- $small := $image.Resize "480x webp q80" }}
+                    {{- $srcSet = $srcSet | append (printf "%s 480w" $small.RelPermalink) }}
+                {{- end }}
+                {{- if gt $image.Width 960 }}
+                    {{- $large := $image.Resize "960x webp q80" }}
+                    {{- $src = $large.RelPermalink }}
+                    {{- $srcSet = $srcSet | append (printf "%s 960w" $large.RelPermalink) }}
+                {{- else }}
+                    {{- $srcSet = $srcSet | append (printf "%s %dw" $src $image.Width) }}
+                {{- end }}
+
+                <article class="gallery-item column column-{{ $width }}" style="margin-top: {{ $marginTop }}rem;">
+                    <span class="img-placeholder" style="aspect-ratio: {{ $image.Width }} / {{ $image.Height }};">
+                        <img src="{{ $src }}" srcset="{{ delimit $srcSet ", " }}" sizes="(max-width: 768px) 100vw, 42vw" width="{{ $image.Width }}" height="{{ $image.Height }}" alt="" loading="lazy" decoding="async" onload="this.classList.add('loaded')" style="height: auto; width: 100%;" />
+                    </span>
+                </article>
+
+                {{- if gt $remainder 0 }}
+                    <div class="column column-{{ $remainder }} empty"></div>
+                {{- end }}
+            {{- end }}
+        </div>
+    {{- else }}
+        <p class="gallery-empty">No photos yet for {{ $page.Title }}. Add photos to this year&apos;s folder.</p>
+    {{- end }}
+
+    <nav id="pageNavigation" aria-label="Gallery years">
+        {{- if gt $currentIndex 0 }}
+            <a href="{{ (index $yearPages (sub $currentIndex 1)).RelPermalink }}" aria-label="Newer year">&lt;</a>
+        {{- end }}
+        {{- range $yearPage := $yearPages }}
+            {{- if eq $yearPage.RelPermalink $page.RelPermalink }}
+                <span aria-current="page">{{ $yearPage.Title }}</span>
+            {{- else }}
+                <a href="{{ $yearPage.RelPermalink }}">{{ $yearPage.Title }}</a>
+            {{- end }}
+        {{- end }}
+        {{- if and (ge $currentIndex 0) (lt $currentIndex (sub (len $yearPages) 1)) }}
+            <a href="{{ (index $yearPages (add $currentIndex 1)).RelPermalink }}" aria-label="Older year">&gt;</a>
+        {{- end }}
+    </nav>
+</section>

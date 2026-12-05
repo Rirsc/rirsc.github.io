@@ -410,3 +410,16 @@
 
 ## 2026-12-05: Hiding Gallery Links
 - Hid Gallery from the ETC landing page and desktop navigation while keeping the `/gallery/` page available by direct URL.
+
+## 2026-12-05: Gallery Loading and Year Pagination
+- Confirmed Gallery already used lazy loading, intrinsic image dimensions, and fade-in, but served full-size originals. Added Hugo-generated 480px and 960px WebP variants with responsive `srcset`/`sizes`, and reused the LAB placeholder aspect-ratio and fade behavior.
+- Added static year pages for 2024, 2025, and 2026. `/gallery/` shows the newest year, and year links and arrows navigate between archives. Images remain in the single `content/gallery/` folder; add a small year page when a new year is introduced, and it will be ordered automatically.
+- Grouping and sorting use EXIF capture dates first, then `IMG-YYYYMMDD`/`IMGYYYYMMDD` filename dates. Images with neither date appear under `/gallery/undated/`.
+- Moved the year pagination below the photo grid to match the Quotes page.
+- Verified the Hugo build, year routes and photo counts (2 for 2024, 6 for 2025, 29 for 2026, 1 undated), and responsive source selection in desktop and mobile browser viewports.
+
+## 2026-12-06: Folder-Based Gallery Archives
+- Reorganized the gallery into Hugo year bundles from 2020 through 2026. Each year folder contains `_index.md` and is ready for photos; the gallery root shows the newest year and the shared template reads that year's own resources.
+- Removed the EXIF/filename year-grouping helpers and standalone year-page template. Capture-date sorting, responsive WebP variants, lazy loading, and bottom pagination remain.
+- The user chose to keep the 38 source photos deleted from the worktree; they were not restored. Upload future photos into the matching `content/gallery/<year>/` folder.
+- Verified all seven archive routes with a Hugo build. A temporary WebP fixture confirmed year-folder rendering and responsive variants, then was removed; the final build renders the empty-state correctly.

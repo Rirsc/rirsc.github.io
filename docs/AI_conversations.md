@@ -423,3 +423,10 @@
 - Removed the EXIF/filename year-grouping helpers and standalone year-page template. Capture-date sorting, responsive WebP variants, lazy loading, and bottom pagination remain.
 - The user chose to keep the 38 source photos deleted from the worktree; they were not restored. Upload future photos into the matching `content/gallery/<year>/` folder.
 - Verified all seven archive routes with a Hugo build. A temporary WebP fixture confirmed year-folder rendering and responsive variants, then was removed; the final build renders the empty-state correctly.
+
+## 2026-12-06: Mobile ETC Menu Experiment
+- Created the `experiment/mobile-etc-menu` branch to explore a mobile-only ETC menu.
+- Implemented the mobile ETC disclosure menu for Gigs, Books, Quotes, Digital Love, and AI Generators. Selecting a destination navigates to its page; desktop navigation remains unchanged.
+- Verified the Hugo build and used a mobile browser viewport to confirm the menu opens, displays all five links, and navigates to a selected destination. Confirmed the mobile menu is hidden on desktop.
+- Adjusted the ETC active state so the AI Generators post only highlights BLOG. Each ETC option occupies one row, with multiword labels kept together on one line.
+- Removed the arrow after visual review; the mobile ETC menu remains a square floating panel.

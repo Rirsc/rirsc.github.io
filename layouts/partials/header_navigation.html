@@ -19,7 +19,18 @@
                 <li class="mobile-only"><a href="{{ if eq .Site.Params.homeMode "work" }}/blog/{{ else }}/{{ end }}" class="{{ if or (and (eq $.RelPermalink "/") (ne .Site.Params.homeMode "work")) (hasPrefix $.RelPermalink "/blog/") (in $.RelPermalink "posts") }}active{{ end }}">BLOG</a></li>
                 <li class="mobile-only"><a href="/pages/works" class="{{ if and (or (in $.RelPermalink "works") (in $.RelPermalink "projects") (and (eq $.RelPermalink "/") (eq .Site.Params.homeMode "work"))) (not (in $.RelPermalink "lab")) }}active{{ end }}">WORK</a></li>
                 <li class="mobile-only"><a href="/projects/lab" class="{{ if in $.RelPermalink "lab" }}active{{ end }}">LAB</a></li>
-                <li class="mobile-only"><a href="/pages/etc" class="{{ if or (in $.RelPermalink "etc") (in $.RelPermalink "quotes") (hasPrefix $.RelPermalink "/gallery/") }}active{{ end }}">ETC</a></li>
+                <li class="mobile-only">
+                    <details class="mobile-etc-menu">
+                        <summary class="{{ if or (in $.RelPermalink "etc") (in $.RelPermalink "quotes") (hasPrefix $.RelPermalink "/gallery/") }}active{{ end }}">ETC</summary>
+                        <ul class="etc-sub-nav" aria-label="ETC sections">
+                            <li><a href="/pages/etc/gigs" class="{{ if eq $.RelPermalink "/pages/etc/gigs/" }}active{{ end }}">Gigs</a></li>
+                            <li><a href="/pages/etc/books" class="{{ if eq $.RelPermalink "/pages/etc/books/" }}active{{ end }}">Books</a></li>
+                            <li><a href="/quotes" class="{{ if eq $.RelPermalink "/quotes/" }}active{{ end }}">Quotes</a></li>
+                            <li><a href="/pages/etc/digital-love" class="{{ if eq $.RelPermalink "/pages/etc/digital-love/" }}active{{ end }}">Digital Love</a></li>
+                            <li><a href="/posts/23/231129_ai-image-generators/" class="{{ if eq $.RelPermalink "/posts/23/231129_ai-image-generators/" }}active{{ end }}">AI Generators</a></li>
+                        </ul>
+                    </details>
+                </li>
                 <li class="mobile-only"><a href="/pages/info" class="{{ if in $.RelPermalink "info" }}active{{ end }}">INFO</a></li>
 
                 <li class="desktop-only"><a href="{{ if eq .Site.Params.homeMode "work" }}/blog/{{ else }}/{{ end }}" class="{{ if or (and (eq $.RelPermalink "/") (ne .Site.Params.homeMode "work")) (hasPrefix $.RelPermalink "/blog/") }}active{{ end }}">BLOG</a></li>

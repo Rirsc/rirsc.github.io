@@ -331,6 +331,15 @@
 - Updated video shortcode to use aspect-ratio fallback.
 - Migrated raw HTML <img> tags in content to standard Markdown syntax.
 - Addressed multiple issues with Goldmark HTML parsing for inline shortcodes, forcing the shortcode and render hooks to output single-line HTML to prevent broken elements.
+
+## 2026-12-07: Diagnosing Hugo Build Timeout
+
+### Technical Decisions & Changes
+- Added the top-level `timeout = "2m"` setting to `hugo.toml` to address the GitHub Actions Hugo rendering timeout in the gallery feed.
+- Verified Hugo parses the timeout setting and still reads `homeMode = "blog"`.
+
+### Next Steps
+- Re-run the Hugo build/deployment workflow; if the gallery still times out, optimize the image processing in the gallery feed.
 - Added smooth CSS fade-in animations triggered by JS `onload` and `oncanplay` events for images and videos respectively, ensuring they remain hidden until fully buffered.
 - Implemented responsive grey skeleton placeholders (`.img-placeholder` and `.video-placeholder`) using the site's highlight background color to hold layout space during lazy-loading.
 - Addressed mobile overflow and aspect ratio layout bugs for placeholder blocks.

@@ -12,7 +12,7 @@ summaryLength = 500
 
 [params]
     # Set to "work" for the portfolio homepage, or "blog" for the standard posts
-    homeMode = "work"
+    homeMode = "blog"
 
     description = "Ricardo López's blog about 3d and personal stuff"
     author = "Ricardo López"

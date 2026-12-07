@@ -439,3 +439,8 @@
 - Verified the Hugo build and used a mobile browser viewport to confirm the menu opens, displays all five links, and navigates to a selected destination. Confirmed the mobile menu is hidden on desktop.
 - Adjusted the ETC active state so the AI Generators post only highlights BLOG. Each ETC option occupies one row, with multiword labels kept together on one line.
 - Removed the arrow after visual review; the mobile ETC menu remains a square floating panel.
+
+## 2026-12-07: Sorting Gallery Images by File Date
+- Changed gallery sorting from EXIF capture dates to each source image's filesystem modification time, matching the user's chosen Explorer-style date source.
+- Added an explicit Hugo build error if a gallery image's source file cannot be found for its modification time.
+- Verified the production Hugo build succeeds locally. GitHub checkout timestamps may differ from local file dates, so remote ordering can vary.

@@ -2,13 +2,14 @@
 {{- $yearPages := .yearPages -}}
 {{- $galleryItems := slice -}}
 {{- range $image := $page.Resources.ByType "image" -}}
-    {{- $sortKey := printf "0000|%s" $image.Name -}}
-    {{- with $image.Exif -}}
-        {{- if gt .Date.Year 1 -}}
-            {{- $sortKey = printf "%s|%s" (.Date.Format "2006-01-02T15:04:05") $image.Name -}}
-        {{- end -}}
+    {{- $sourcePath := path.Join "content" $page.File.Dir $image.Name -}}
+    {{- $fileInfo := os.Stat $sourcePath -}}
+    {{- if not $fileInfo -}}
+        {{- errorf "could not read modification date for gallery image %q" $sourcePath -}}
+    {{- else -}}
+        {{- $sortKey := printf "%020d|%s" $fileInfo.ModTime.UnixNano $image.Name -}}
+        {{- $galleryItems = $galleryItems | append (dict "image" $image "sortKey" $sortKey) -}}
     {{- end -}}
-    {{- $galleryItems = $galleryItems | append (dict "image" $image "sortKey" $sortKey) -}}
 {{- end -}}
 {{- $galleryItems = sort $galleryItems "sortKey" "desc" -}}
 

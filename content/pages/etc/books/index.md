@@ -30,7 +30,6 @@ Si sintieras bajo los pies las estructuras mayores <span style="color:var(--defa
 Herreros y alquimistas <span style="color:var(--default_dim_fg);">Mircea Eliade</span>  
 La voz del oráculo <span style="color:var(--default_dim_fg);">Liv Strömquist</span>  
 El elogio de la sombra <span style="color:var(--default_dim_fg);">Junichirō Tanizaki</span>  
-Si sintieras bajo los pies las estructuras mayores <span style="color:var(--default_dim_fg);">Roberto Chuit Roganovich</span>  
 La sociedad del espectáculo <span style="color:var(--default_dim_fg);">Guy Debord</span>  
 Spoiled Brats <span style="color:var(--default_dim_fg);">Simon Rich</span>  
 El género en disputa: El feminismo y la subversión de la identidad <span style="color:var(--default_dim_fg);">Judith Butler</span>  

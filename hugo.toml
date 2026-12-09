@@ -7,9 +7,11 @@ title = "rirsc"
 author = "Ricardo López"
 copyright = "Ricardo López"
 
-paginate = 6
 summaryLength = 500
 timeout = "2m"
+
+[pagination]
+    pagerSize = 6
 
 [params]
     # Set to "work" for the portfolio homepage, or "blog" for the standard posts

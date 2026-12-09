@@ -444,3 +444,12 @@
 - Changed gallery sorting from EXIF capture dates to each source image's filesystem modification time, matching the user's chosen Explorer-style date source.
 - Added an explicit Hugo build error if a gallery image's source file cannot be found for its modification time.
 - Verified the production Hugo build succeeds locally. GitHub checkout timestamps may differ from local file dates, so remote ordering can vary.
+
+## 2026-12-08: Aligning Gallery Sort with Explorer Date
+- Compared Explorer's Date for sample photos with filesystem timestamps and confirmed it is the embedded Date taken value. Hugo 0.126 returned no EXIF dates for the WebP files, so the gallery fell back to filename sorting.
+- Updated the Pages workflow to Hugo 0.155 and migrated the removed `resources.ToCSS` and `paginate` APIs to `css.Sass` and `pagination.pagerSize`.
+- Changed gallery sorting to the image metadata date and verified the rendered 2025 order begins Dec 31, then Dec 30, matching Explorer.
+- The user chose embedded Date taken for all photos. Dates changed with Attribute Changer's filesystem timestamps will not affect the gallery; received photos need their embedded Date taken metadata edited.
+- Two 2025 images have malformed GPS metadata that prevents Hugo from decoding their date metadata; their filenames currently encode the same dates as Explorer, so the filename fallback puts them in the expected order.
+- Diagnosed the local stylesheet build failure: the installed Hugo 0.126.1 does not provide `css.Sass`, while the pending GitHub Pages workflow upgrade uses Hugo 0.155.0. The local `sass` command is a Ruby-based shim that fails because Ruby is missing; use the matching Hugo extended release and a working Dart Sass CLI for local development rather than reverting the compatible API migration.
+- Confirmed Hugo Extended 0.155.0 is installed under `%LOCALAPPDATA%\\Hugo\\bin`, but PowerShell resolves the older `C:\\Users\\bouve\\bin\\hugo.exe` first. The persistent user PATH must put the new Hugo directory before the old executable's directory.

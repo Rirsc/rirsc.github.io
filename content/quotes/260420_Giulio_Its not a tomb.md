@@ -8,9 +8,5 @@ weight: 50
 ---
 
 
-
-
-
-
-- It doesn't look like a tomb.addy, can we only know half of the truth?
-- Actually, its not s tomb. Its s machine for processing grief.hat? I dont get it.
+- It doesn't look like a tomb.
+- Actually, its not a tomb. Its a machine for processing grief.

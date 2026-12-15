@@ -680,9 +680,11 @@ body.layout-wide #contentContainer #content {
         }
 
         .etc-sub-nav {
-            background-color: var(--default_bg);
+            background: color-mix(in srgb, var(--default_bg) 75%, transparent);
+            -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(12px);
             border: 1px solid var(--default_stroke);
-            border-radius: 4px;
+            border-radius: 0;
             box-shadow: $shadow;
             display: none;
             flex-direction: column;

@@ -100,6 +100,14 @@
 - All requested changes pushed to the repository.
 - User to review the live site and ensure the updated typographic hierarchy and tight sidebar layout hit the desired aesthetic.
 
+## 2026-12-15: Mobile ETC Submenu
+
+**Technical Decisions & Code Changes:**
+- Updated the mobile-only ETC submenu to use the same translucent glass treatment as the fixed navbar: `color-mix(in srgb, var(--default_bg) 30%, transparent)` with a 12px backdrop blur.
+- Removed the submenu's rounded corners by setting `border-radius: 0`.
+- Added a dedicated `mobile-etc-menu.js` script that closes open ETC submenus when the user clicks outside the menu or scrolls the page.
+- Added a cache-busted script reference to the head partial.
+
 
 ## 2026-07-30 (Session 2): Desktop Footer, Theme Toggle, and SPA Transitions
 

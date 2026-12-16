@@ -461,3 +461,15 @@
 - Two 2025 images have malformed GPS metadata that prevents Hugo from decoding their date metadata; their filenames currently encode the same dates as Explorer, so the filename fallback puts them in the expected order.
 - Diagnosed the local stylesheet build failure: the installed Hugo 0.126.1 does not provide `css.Sass`, while the pending GitHub Pages workflow upgrade uses Hugo 0.155.0. The local `sass` command is a Ruby-based shim that fails because Ruby is missing; use the matching Hugo extended release and a working Dart Sass CLI for local development rather than reverting the compatible API migration.
 - Confirmed Hugo Extended 0.155.0 is installed under `%LOCALAPPDATA%\\Hugo\\bin`, but PowerShell resolves the older `C:\\Users\\bouve\\bin\\hugo.exe` first. The persistent user PATH must put the new Hugo directory before the old executable's directory.
+
+## 2026-12-16: Mobile Navigation Alignment
+- Reordered the mobile navigation so INFO appears before ETC without changing desktop navigation.
+- Matched mobile nav label display, line height, and margins so the labels align; moved the theme toggle to the bottom-left with the existing desktop offsets and zero margin/padding.
+- Verified all mobile labels align at a 390px viewport, the theme toggle sits 24px from the left and 40px from the bottom, and desktop ordering/placement remain unchanged. The Hugo build succeeds.
+
+## 2026-12-16: ETC Dropdown Styling
+- Restyled the mobile ETC submenu as a simple stacked dropdown and aligned its right edge and text to ETC, matching the provided product-menu reference.
+- Matched the submenu's translucent background and 12px backdrop blur to the main navbar's glass effect.
+- Extended the navbar glass background across the full viewport while the submenu is open, and reordered its entries to Digital Love, Gigs, Gallery, AI Gens., Quotes, Books.
+- Reordered the submenu to AI Generators, Digital Love, Gigs, Quotes, Books, Gallery; increased its text size while keeping it smaller than the main menu, and aligned RIRSC/ETC with the content edges.
+- Added a little more space between ETC and AI Generators, and extended the full-width glass background below GALLERY.

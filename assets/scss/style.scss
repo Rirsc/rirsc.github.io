@@ -412,7 +412,7 @@ body.layout-wide #contentContainer #content {
         top: 0;
         left: 0;
         width: 100%;
-        height: 300%; /* Drop shadow extending 3x the height of the navbar */
+        height: 100%; /* Drop shadow extending 3x the height of the navbar */
         
         /* The Glass */
         /* Lowered opacity to 30% so the blur isn't hidden behind a solid color! */
@@ -422,8 +422,8 @@ body.layout-wide #contentContainer #content {
         transform: translate3d(0, 0, 0); /* Force hardware acceleration for Chrome on Android */
         
         /* The Mask (fades out both the background color AND the blur!) */
-        -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 25%, rgba(0,0,0,0) 100%);
-        mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 25%, rgba(0,0,0,0) 100%);
+        // -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 25%, rgba(0,0,0,0) 100%);
+        // mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 25%, rgba(0,0,0,0) 100%);
         
         z-index: -1;
         pointer-events: none;
@@ -643,6 +643,10 @@ body.layout-wide #contentContainer #content {
         display: none !important;
     }
 
+    .navbar:has(.mobile-etc-menu[open])::before {
+        height: calc(100% + 5.96em);
+    }
+
     .mobile-etc-menu {
         position: relative;
 
@@ -680,42 +684,47 @@ body.layout-wide #contentContainer #content {
         }
 
         .etc-sub-nav {
-            background: color-mix(in srgb, var(--default_bg) 75%, transparent);
-            -webkit-backdrop-filter: blur(12px);
-            backdrop-filter: blur(12px);
-            border: 1px solid var(--default_stroke);
+            font-size: 1em;
+            background: transparent;
+            -webkit-backdrop-filter: none;
+            backdrop-filter: none;
+            border: 0;
             border-radius: 0;
-            box-shadow: $shadow;
+            box-shadow: none;
             display: none;
             flex-direction: column;
-            left: 50%;
+            left: auto;
             list-style: none;
             margin: 0;
-            min-width: 180px;
-            padding: 6px;
+            min-width: 0;
+            padding: 0;
             position: absolute;
-            top: calc(100% + 6px);
-            transform: translateX(-50%);
+            right: 0;
+            top: calc(100% + 8px);
+            transform: none;
+            width: max-content;
             z-index: 1001;
 
             li {
                 margin: 0;
-                text-align: left;
+                text-align: right;
             }
 
             a {
                 display: block;
+                font-size: 0.8em;
                 margin: 0;
-                padding: 8px 10px;
-                text-align: left;
-                text-transform: none;
+                padding: 0;
+                line-height: 1.2em;
+                text-align: right;
+                text-transform: uppercase;
                 white-space: nowrap;
             }
 
             a:hover,
             a:focus,
             a:active {
-                background-color: var(--default_hl_bg);
+                background-color: transparent;
                 color: var(--default_fg);
             }
         }
@@ -723,6 +732,39 @@ body.layout-wide #contentContainer #content {
         &[open] .etc-sub-nav {
             display: flex;
         }
+    }
+
+    #main-nav > li.mobile-only > a,
+    .mobile-etc-menu > summary {
+        display: block;
+        line-height: 1.2em;
+        margin: $margin / 1.5;
+
+        @media (max-width: 400px) {
+            margin: ($margin / 2) calc($margin * 0.4);
+        }
+    }
+
+    .navbar-left a {
+        margin: 0;
+    }
+
+    .mobile-etc-menu > summary {
+        margin-right: 0;
+    }
+
+    #theme-toggle {
+        position: fixed !important;
+        top: auto !important;
+        right: auto !important;
+        bottom: 40px !important;
+        left: 24px !important;
+        z-index: 9999 !important;
+        line-height: 1 !important;
+        width: 1em !important;
+        height: 1em !important;
+        padding: 0 !important;
+        margin: 0 !important;
     }
 }
 

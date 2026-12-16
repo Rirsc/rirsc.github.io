@@ -30,6 +30,9 @@
                             <li><a href="/quotes" class="{{ if eq $.RelPermalink "/quotes/" }}active{{ end }}">Quotes</a></li>
                             <li><a href="/pages/etc/books" class="{{ if eq $.RelPermalink "/pages/etc/books/" }}active{{ end }}">Books</a></li>
                             <li><a href="/gallery" class="{{ if eq $.RelPermalink "/gallery/" }}active{{ end }}">Gallery</a></li>
+                            <li>
+                                <a href="#" id="mobile-theme-toggle" role="button" aria-label="Toggle theme" onclick="if(window.toggleTheme) window.toggleTheme(); this.blur(); return false;">✸</a>
+                            </li>
                         </ul>
                     </details>
                 </li>
@@ -68,7 +71,7 @@
                 </li>
                 <li class="desktop-only"><a href="/projects/lab" class="{{ if eq $.RelPermalink "/projects/lab/" }}active{{ end }}">LAB</a></li>
                 <li class="desktop-only"><a href="/pages/info" class="{{ if eq $.RelPermalink "/pages/info/" }}active{{ end }}">INFO</a></li>
-                <li>
+                <li class="desktop-only">
                     <a href="#" id="theme-toggle" role="button" aria-label="Toggle theme" onclick="if(window.toggleTheme) window.toggleTheme(); this.blur(); return false;">✸</a>
                 </li>
             </ul>

@@ -644,7 +644,7 @@ body.layout-wide #contentContainer #content {
     }
 
     .navbar:has(.mobile-etc-menu[open])::before {
-        height: calc(100% + 5.96em);
+        height: calc(100% + 7.77em);
     }
 
     .mobile-etc-menu {
@@ -719,6 +719,17 @@ body.layout-wide #contentContainer #content {
                 text-align: right;
                 text-transform: uppercase;
                 white-space: nowrap;
+            }
+
+            #mobile-theme-toggle {
+                display: flex;
+                justify-content: flex-end;
+                align-items: center;
+                width: 100%;
+                height: 1em;
+                font-size: 0.85em;
+                line-height: 1;
+                margin-top: 1.2em;
             }
 
             a:hover,

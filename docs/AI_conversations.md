@@ -473,3 +473,4 @@
 - Extended the navbar glass background across the full viewport while the submenu is open, and reordered its entries to Digital Love, Gigs, Gallery, AI Gens., Quotes, Books.
 - Reordered the submenu to AI Generators, Digital Love, Gigs, Quotes, Books, Gallery; increased its text size while keeping it smaller than the main menu, and aligned RIRSC/ETC with the content edges.
 - Added a little more space between ETC and AI Generators, and extended the full-width glass background below GALLERY.
+- Moved the mobile theme toggle into the ETC submenu after GALLERY, with an extra row-height gap before it; kept the desktop toggle in its existing location.

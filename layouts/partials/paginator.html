@@ -64,7 +64,7 @@
             {{ end }}
 
             {{ if eq $i $current }}
-                <span>{{ $i }}</span>
+                <span aria-current="page">{{ $i }}</span>
             {{ else }}
                 <a href="{{ (index $.Paginator.Pagers (sub $i 1)).URL }}">{{ $i }}</a>
             {{ end }}

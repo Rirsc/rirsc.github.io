@@ -498,3 +498,5 @@
 - Restyled the centered gallery year pagination to match the outlined tag buttons, using `default_bg` fills and accent hover/focus styling.
 - Explicitly removed the gallery pagination container's background effects and set square button corners to match the tag reference.
 - Replaced the gallery year buttons' opaque fill with translucent, individually blurred glass backgrounds.
+- Applied the gallery's compact pagination styling to standard paginators such as BLOG, keeping their existing right-aligned position and marking the current page with `aria-current`.
+- Set the standard pagination hover/focus background explicitly to the accent color so the contrasting number remains visible.

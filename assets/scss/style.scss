@@ -1117,6 +1117,50 @@ blockquote {
     }
 }
 
+#pageNavigation:not(.gallery-year-navigation):not(.nav-circles) {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    justify-content: flex-end;
+
+    a,
+    span {
+        align-items: center;
+        background: transparent;
+        border-radius: 4px;
+        color: var(--default_dim_fg);
+        display: inline-flex;
+        font-size: 0.75em;
+        justify-content: center;
+        margin: 0;
+        min-height: 34px;
+        min-width: 38px;
+        padding: 6px 10px;
+        text-decoration: none;
+        transition: none;
+    }
+
+    span[aria-current="page"] {
+        background: var(--default_accent);
+        border-color: var(--default_accent);
+        color: var(--default_bg);
+    }
+
+    a:hover,
+    a:focus-visible {
+        background: var(--default_accent);
+        border-color: var(--default_accent);
+        color: var(--default_bg);
+    }
+
+    a:active {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
 h1, h2, h3, h4, h5, h6 {
     font-family: $symbols_font, $title_font;
     margin-bottom: 0;

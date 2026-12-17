@@ -18,5 +18,6 @@ And here are [5 science facts that come from simply watching the Moon](https://b
 Whatever you feel like, try to[ “Be Cheerful and Live Your Life”](https://www.openculture.com/2025/07/archaeologists-discover-a-2400-year-old-skeleton-mosaic.html) and/or [“[..] get the pleasure of the food you eat hastily with death.”](https://www.tumblr.com/fuckyeaharchaeology/144484373887/ancient-skeleton-mosaic-interpreted).
 
 
+
 ![Skeleton Be Cheerful and Live Your Life](Antakya_Archaeology_Museum_Skeleton_mosaic_sept_2019_5915-1.jpg)
 

@@ -243,7 +243,9 @@ body {
 
 p {
     //margin: (2 * $margin) 0; 
-    margin: $margin 0 (2 * $margin) 0;
+   // margin: $margin 0 (2 * $margin) 0;
+
+     margin: $margin 0;
 }
 
 
@@ -281,7 +283,7 @@ a:active {
     /* border-bottom: 1px solid; */
 
     text-decoration: underline;
-    text-decoration-thickness: 2px;
+    text-decoration-thickness: 1.5px;
     text-decoration-color: var(--default_accent);
 
     &:hover, &:focus {

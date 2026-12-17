@@ -950,7 +950,7 @@ article, .articlePreview {
     pre {
         padding: $margin;
         border: 1px solid var(--default_stroke);
-        border-radius: 3px;
+        border-radius: 4px;
     }
 }
 
@@ -958,7 +958,7 @@ code {
     font-family: $symbols_font, $mono_font, monospace;
     font-size: $base_font_size * .8 * $mono_font_mult;
     border: 1px solid var(--default_stroke);
-    border-radius: 3px
+    border-radius: 4px
 }
 code, table {
     padding: 2px;
@@ -1173,7 +1173,7 @@ h6 {font-size: 1.0 * $base_font_size * $title_font_mult;}
         transform: translateX(-50%);
         padding: 2px;
         border: 1px solid var(--default_stroke);
-        border-radius: 3px;
+        border-radius: 4px;
         color: var(--default_fg);
         display: none;
         background-color: var(--default_bg);
@@ -1440,7 +1440,7 @@ ul#main-nav li:before {
         align-self: flex-start;
         width: 50px;
         max-height: 50px;
-        border-radius: 5px;
+        border-radius: 4px;
     }
 }
 
@@ -2519,7 +2519,7 @@ video {
          align-items: center;
         // background: var(--default_bg);
         //border: 1px solid var(--default_stroke);
-         border-radius: 5px;
+         border-radius: 4px;
         // box-sizing: border-box;
          color: var(--default_dim_fg);
          display: inline-flex;
@@ -2545,7 +2545,7 @@ video {
      a:hover,
      a:focus-visible {
          border-color: var(--default_accent);
-         color: var(--default_accent);
+         color: var(--default_bg);
      }
 
      a:active {

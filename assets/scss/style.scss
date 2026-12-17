@@ -647,6 +647,14 @@ body.layout-wide #contentContainer #content {
         height: calc(100% + 7.77em);
     }
 
+    .navbar:has(.mobile-current-etc-page)::before {
+        height: calc(100% + 1.2em);
+    }
+
+    .navbar:has(.mobile-etc-menu[open]):has(.mobile-current-etc-page)::before {
+        height: calc(100% + 8.12em);
+    }
+
     .mobile-etc-menu {
         position: relative;
 
@@ -742,6 +750,27 @@ body.layout-wide #contentContainer #content {
 
         &[open] .etc-sub-nav {
             display: flex;
+        }
+    }
+
+    .mobile-etc-nav-item {
+        position: relative;
+
+        #main-nav > & > .mobile-current-etc-page {
+            display: block;
+            font-size: 0.8em;
+            line-height: 1.2em;
+            margin: 0;
+            position: absolute;
+            right: 0;
+            text-align: right;
+            top: calc(100% + 2px);
+            white-space: nowrap;
+            z-index: 1002;
+        }
+
+        &:has(> .mobile-current-etc-page) .etc-sub-nav {
+            top: calc(100% + 1.6em);
         }
     }
 

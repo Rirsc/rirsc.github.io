@@ -474,3 +474,9 @@
 - Reordered the submenu to AI Generators, Digital Love, Gigs, Quotes, Books, Gallery; increased its text size while keeping it smaller than the main menu, and aligned RIRSC/ETC with the content edges.
 - Added a little more space between ETC and AI Generators, and extended the full-width glass background below GALLERY.
 - Moved the mobile theme toggle into the ETC submenu after GALLERY, with an extra row-height gap before it; kept the desktop toggle in its existing location.
+
+## 2026-12-17: Persistent Mobile ETC Selection
+- On mobile, show the selected ETC destination directly below ETC in the fixed navbar, and omit it from the expanded submenu to avoid duplication.
+- Extend the navbar glass background to cover the selected destination and expanded submenu.
+- Keep the BLOG glass at its original one-row height when ETC is closed; size the selected ETC page background to just cover its second fixed row, while preserving the full expanded-dropdown glass.
+- Keep the selected destination visible while ETC is closed by rendering its link outside the native `<details>` disclosure content. Pin Digital Love, Gigs, Quotes, Books, and Gallery; leave AI Generators unpinned and in the submenu for now.

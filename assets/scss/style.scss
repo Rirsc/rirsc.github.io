@@ -643,16 +643,20 @@ body.layout-wide #contentContainer #content {
         display: none !important;
     }
 
+    body:has(.mobile-current-etc-page) #contentContainer {
+        padding-top: 84px;
+    }
+
     .navbar:has(.mobile-etc-menu[open])::before {
-        height: calc(100% + 7.77em);
+        height: calc(100% + 6.57em);
     }
 
     .navbar:has(.mobile-current-etc-page)::before {
-        height: calc(100% + 1.2em);
+        height: calc(100% + 1.5em);
     }
 
     .navbar:has(.mobile-etc-menu[open]):has(.mobile-current-etc-page)::before {
-        height: calc(100% + 8.12em);
+        height: calc(100% + 7.22em);
     }
 
     .mobile-etc-menu {
@@ -737,7 +741,7 @@ body.layout-wide #contentContainer #content {
                 height: 1em;
                 font-size: 0.85em;
                 line-height: 1;
-                margin-top: 1.2em;
+                margin-top: var(--mobile-etc-gap);
             }
 
             a:hover,
@@ -755,6 +759,7 @@ body.layout-wide #contentContainer #content {
 
     .mobile-etc-nav-item {
         position: relative;
+        --mobile-etc-gap: 5px;
 
         #main-nav > & > .mobile-current-etc-page {
             display: block;
@@ -764,7 +769,7 @@ body.layout-wide #contentContainer #content {
             position: absolute;
             right: 0;
             text-align: right;
-            top: calc(100% + 2px);
+            top: calc(100% + var(--mobile-etc-gap));
             white-space: nowrap;
             z-index: 1002;
         }
@@ -2491,11 +2496,11 @@ video {
 
  #pageNavigation.gallery-year-navigation {
      align-items: center;
-     background: color-mix(in srgb, var(--default_bg) 75%, transparent);
+     //background: color-mix(in srgb, var(--default_bg) 75%, transparent);
      backdrop-filter: blur(12px);
      -webkit-backdrop-filter: blur(12px);
-     border-radius: 999px;
-     box-shadow: $shadow;
+     border-radius: 4px;
+     //box-shadow: $shadow;
      display: flex;
      gap: 5px;
      justify-content: center;
@@ -2504,7 +2509,7 @@ video {
      padding: 5px;
      position: fixed;
      text-align: center;
-     top: 60px;
+     bottom: 16px;
      transform: translateX(-50%);
      width: max-content;
      z-index: 999;
@@ -2512,29 +2517,29 @@ video {
      a,
      span {
          align-items: center;
-         background: var(--default_hl_bg);
-         border: 1px solid var(--default_stroke);
-         border-radius: 999px;
-         box-sizing: border-box;
+        // background: var(--default_bg);
+        //border: 1px solid var(--default_stroke);
+         border-radius: 5px;
+        // box-sizing: border-box;
          color: var(--default_dim_fg);
          display: inline-flex;
-         font-size: 0.85em;
+         font-size: 0.75em;
          justify-content: center;
-         line-height: 1.2;
+         //line-height: 1.2;
          margin: 0;
          min-height: 34px;
          min-width: 38px;
          padding: 6px 10px;
          text-decoration: none;
          transition: none;
-         -webkit-tap-highlight-color: transparent;
-         touch-action: manipulation;
+         //-webkit-tap-highlight-color: transparent;
+        //touch-action: manipulation;
      }
 
      span[aria-current="page"] {
          background: var(--default_accent);
          border-color: var(--default_accent);
-         color: var(--default_bg);
+        color: var(--default_bg);
      }
 
      a:hover,
@@ -2557,7 +2562,6 @@ video {
  @media (min-width: 1024px) {
      #pageNavigation.gallery-year-navigation {
          left: calc(50% + 125px);
-         top: 16px;
      }
  }
 

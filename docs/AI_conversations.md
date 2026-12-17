@@ -484,3 +484,10 @@
 ## 2026-12-17: Fixed Gallery Year Navigation
 - Moved the gallery year navigation before the photo grid and pinned it below the mobile navbar (or at the top of desktop content) so it stays visible while scrolling.
 - Styled years as compact pills using the active theme colors, abbreviated labels to two digits, removed previous/next arrows, and disabled pressed-state movement/opacity effects.
+- Moved the fixed gallery year navigation to 16px above the bottom edge on mobile and desktop, preserving the existing horizontal alignment and styling.
+
+## 2026-12-17: Mobile ETC Spacing
+- Added a small amount of space below pinned ETC destination titles before page content.
+- Matched the gap below ETC and its pinned destination to the gap between the last submenu item and the theme symbol, moving the symbol upward.
+- Extended the mobile glass background below the pinned title by 0.3em, including when the ETC menu is open.
+- Reduced the expanded mobile glass background height by 1.2em so its bottom edge sits closer to the theme symbol.

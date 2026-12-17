@@ -492,3 +492,9 @@
 - Matched the gap below ETC and its pinned destination to the gap between the last submenu item and the theme symbol, moving the symbol upward.
 - Extended the mobile glass background below the pinned title by 0.3em, including when the ETC menu is open.
 - Reduced the expanded mobile glass background height by 1.2em so its bottom edge sits closer to the theme symbol.
+
+## 2026-12-17: Gallery Pagination Tag Styling
+- Created the `style/gallery-pagination-tags` branch as requested.
+- Restyled the centered gallery year pagination to match the outlined tag buttons, using `default_bg` fills and accent hover/focus styling.
+- Explicitly removed the gallery pagination container's background effects and set square button corners to match the tag reference.
+- Replaced the gallery year buttons' opaque fill with translucent, individually blurred glass backgrounds.

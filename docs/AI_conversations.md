@@ -480,3 +480,7 @@
 - Extend the navbar glass background to cover the selected destination and expanded submenu.
 - Keep the BLOG glass at its original one-row height when ETC is closed; size the selected ETC page background to just cover its second fixed row, while preserving the full expanded-dropdown glass.
 - Keep the selected destination visible while ETC is closed by rendering its link outside the native `<details>` disclosure content. Pin Digital Love, Gigs, Quotes, Books, and Gallery; leave AI Generators unpinned and in the submenu for now.
+
+## 2026-12-17: Fixed Gallery Year Navigation
+- Moved the gallery year navigation before the photo grid and pinned it below the mobile navbar (or at the top of desktop content) so it stays visible while scrolling.
+- Styled years as compact pills using the active theme colors, abbreviated labels to two digits, removed previous/next arrows, and disabled pressed-state movement/opacity effects.

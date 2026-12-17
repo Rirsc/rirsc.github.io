@@ -2489,6 +2489,78 @@ video {
      color: var(--default_dim_fg);
  }
 
+ #pageNavigation.gallery-year-navigation {
+     align-items: center;
+     background: color-mix(in srgb, var(--default_bg) 75%, transparent);
+     backdrop-filter: blur(12px);
+     -webkit-backdrop-filter: blur(12px);
+     border-radius: 999px;
+     box-shadow: $shadow;
+     display: flex;
+     gap: 5px;
+     justify-content: center;
+     left: 50%;
+     max-width: calc(100vw - 24px);
+     padding: 5px;
+     position: fixed;
+     text-align: center;
+     top: 60px;
+     transform: translateX(-50%);
+     width: max-content;
+     z-index: 999;
+
+     a,
+     span {
+         align-items: center;
+         background: var(--default_hl_bg);
+         border: 1px solid var(--default_stroke);
+         border-radius: 999px;
+         box-sizing: border-box;
+         color: var(--default_dim_fg);
+         display: inline-flex;
+         font-size: 0.85em;
+         justify-content: center;
+         line-height: 1.2;
+         margin: 0;
+         min-height: 34px;
+         min-width: 38px;
+         padding: 6px 10px;
+         text-decoration: none;
+         transition: none;
+         -webkit-tap-highlight-color: transparent;
+         touch-action: manipulation;
+     }
+
+     span[aria-current="page"] {
+         background: var(--default_accent);
+         border-color: var(--default_accent);
+         color: var(--default_bg);
+     }
+
+     a:hover,
+     a:focus-visible {
+         border-color: var(--default_accent);
+         color: var(--default_accent);
+     }
+
+     a:active {
+         opacity: 1;
+         transform: none;
+         transition: none;
+     }
+ }
+
+ .gallery-year-navigation + .gallery-grid {
+     margin-top: 3em;
+ }
+
+ @media (min-width: 1024px) {
+     #pageNavigation.gallery-year-navigation {
+         left: calc(50% + 125px);
+         top: 16px;
+     }
+ }
+
 /* Project Header Distribution */
 @media (min-width: 769px) {
     body.layout-wide .project-content {

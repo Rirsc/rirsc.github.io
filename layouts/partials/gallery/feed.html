@@ -12,14 +12,17 @@
 {{- end -}}
 {{- $galleryItems = sort $galleryItems "sortKey" "desc" -}}
 
-{{- $currentIndex := -1 -}}
-{{- range $i, $yearPage := $yearPages -}}
-    {{- if eq $yearPage.RelPermalink $page.RelPermalink -}}
-        {{- $currentIndex = $i -}}
-    {{- end -}}
-{{- end -}}
-
 <section class="gallery">
+    <nav id="pageNavigation" class="gallery-year-navigation" aria-label="Gallery years">
+        {{- range $yearPage := $yearPages }}
+            {{- if eq $yearPage.RelPermalink $page.RelPermalink }}
+                <span aria-current="page" aria-label="{{ $yearPage.Title }}">{{ substr $yearPage.Title 2 }}</span>
+            {{- else }}
+                <a href="{{ $yearPage.RelPermalink }}" aria-label="{{ $yearPage.Title }}">{{ substr $yearPage.Title 2 }}</a>
+            {{- end }}
+        {{- end }}
+    </nav>
+
     {{- if $galleryItems }}
         {{- $layoutScratch := newScratch }}
         {{- $layoutScratch.Set "pairCount" 0 }}
@@ -101,20 +104,4 @@
     {{- else }}
         <p class="gallery-empty">No photos yet for {{ $page.Title }}. Add photos to this year&apos;s folder.</p>
     {{- end }}
-
-    <nav id="pageNavigation" aria-label="Gallery years">
-        {{- if gt $currentIndex 0 }}
-            <a href="{{ (index $yearPages (sub $currentIndex 1)).RelPermalink }}" aria-label="Newer year">&lt;</a>
-        {{- end }}
-        {{- range $yearPage := $yearPages }}
-            {{- if eq $yearPage.RelPermalink $page.RelPermalink }}
-                <span aria-current="page">{{ $yearPage.Title }}</span>
-            {{- else }}
-                <a href="{{ $yearPage.RelPermalink }}">{{ $yearPage.Title }}</a>
-            {{- end }}
-        {{- end }}
-        {{- if and (ge $currentIndex 0) (lt $currentIndex (sub (len $yearPages) 1)) }}
-            <a href="{{ (index $yearPages (add $currentIndex 1)).RelPermalink }}" aria-label="Older year">&gt;</a>
-        {{- end }}
-    </nav>
 </section>

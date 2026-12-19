@@ -505,3 +505,4 @@
 - Applied the main navbar's translucent background and 12px blur to the pinned current-page label below ETC on mobile, keeping the effect confined to the label.
 - Added the button tag's half-margin padding to the glass label without its border or other button styling.
 - Disabled the label's separate glass layer while ETC is expanded, so it blends into the navbar's extended glass background.
+- Reverted the full-width navbar background extension behind the pinned ETC page title at the user's request.

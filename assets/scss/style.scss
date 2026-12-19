@@ -418,9 +418,9 @@ body.layout-wide #contentContainer #content {
         
         /* The Glass */
         /* Lowered opacity to 30% so the blur isn't hidden behind a solid color! */
-        background: color-mix(in srgb, var(--default_bg) 50%, transparent);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
+        background: color-mix(in srgb, var(--default_bg) 75%, transparent);
+        backdrop-filter: blur(24px);
+        -webkit-backdrop-filter: blur(24px);
         transform: translate3d(0, 0, 0); /* Force hardware acceleration for Chrome on Android */
         
         /* The Mask (fades out both the background color AND the blur!) */
@@ -764,8 +764,8 @@ body.layout-wide #contentContainer #content {
         --mobile-etc-gap: 5px;
 
         #main-nav > & > .mobile-current-etc-page {
-            background: color-mix(in srgb, var(--default_bg) 50%, transparent);
-            backdrop-filter: blur(12px);
+            background: color-mix(in srgb, var(--default_bg) 75%, transparent);
+            backdrop-filter: blur(24px);
             display: block;
             font-size: 0.8em;
             line-height: 1.2em;
@@ -776,7 +776,7 @@ body.layout-wide #contentContainer #content {
            // top: calc(100% + var(--mobile-etc-gap));
             white-space: nowrap;
             z-index: 1002;
-            -webkit-backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(24px);
         }
 
         #main-nav > &:has(> .mobile-etc-menu[open]) > .mobile-current-etc-page {
@@ -2552,8 +2552,8 @@ video {
  #pageNavigation.gallery-year-navigation {
      align-items: center;
      //background: color-mix(in srgb, var(--default_bg) 75%, transparent);
-     backdrop-filter: blur(12px);
-     -webkit-backdrop-filter: blur(12px);
+     backdrop-filter: blur(24px);
+     -webkit-backdrop-filter: blur(24px);
      //border-radius: 4px;
      //box-shadow: $shadow;
      display: flex;

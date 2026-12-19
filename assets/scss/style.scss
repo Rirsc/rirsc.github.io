@@ -661,6 +661,33 @@ body.layout-wide #contentContainer #content {
         height: calc(100% + 7.22em);
     }
 
+    /* Merge the pinned ETC page label into the navbar's glass layer to avoid a seam. */
+    .navbar.has-unified-etc-glass:has(.mobile-current-etc-page):not(:has(.mobile-etc-menu[open]))::before {
+        height: var(--etc-glass-height, calc(100% + 1.2em));
+        -webkit-clip-path: polygon(
+            0 0,
+            100% 0,
+            100% 100%,
+            var(--etc-pin-left, 100%) 100%,
+            var(--etc-pin-left, 100%) var(--etc-pin-top, 100%),
+            0 var(--etc-pin-top, 100%)
+        );
+        clip-path: polygon(
+            0 0,
+            100% 0,
+            100% 100%,
+            var(--etc-pin-left, 100%) 100%,
+            var(--etc-pin-left, 100%) var(--etc-pin-top, 100%),
+            0 var(--etc-pin-top, 100%)
+        );
+    }
+
+    .navbar.has-unified-etc-glass #main-nav > .mobile-etc-nav-item > .mobile-current-etc-page {
+        background: transparent;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+
     .mobile-etc-menu {
         position: relative;
 

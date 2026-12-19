@@ -257,12 +257,12 @@
 
 
 - The user additionally requested to decrease the overall text size of the desktop footer by 20%.
-- Modified the desktop media query in \ssets/scss/style.scss\ to scale \ont-size\ from \ .9em\ down to \ .72em\ for both \.footer-left\ and \.footer-right\.
+- Modified the desktop media query in \ssets/scss/style.scss\ to scale \ont-size\ from \.9em\ down to \.72em\ for both \.footer-left\ and \.footer-right\.
 - Pushed this final tweak to \main\.
 
 
 - The user requested a final 10% increase to the desktop footer text size.
-- Updated the \ont-size\ in the desktop media query in \ssets/scss/style.scss\ to \ .792em\ (from \ .72em\).
+- Updated the \ont-size\ in the desktop media query in \ssets/scss/style.scss\ to \.792em\ (from \.72em\).
 - Explicitly waited for the user's approval before committing and pushing the final fix to \main\.
 
 
@@ -506,3 +506,40 @@
 - Added the button tag's half-margin padding to the glass label without its border or other button styling.
 - Disabled the label's separate glass layer while ETC is expanded, so it blends into the navbar's extended glass background.
 - Reverted the full-width navbar background extension behind the pinned ETC page title at the user's request.
+
+## 2026-12-19: Project Review & Hugo 0.155 Build Check
+
+**Technical Decisions & Code Changes:**
+- Reviewed `AGENTS.md`, the full `docs/AI_conversations.md` backup history, Hugo config, layouts, SCSS, JS, content structure, and GitHub Pages workflow.
+- Cleaned 515 accidental trailing NUL bytes from `docs/AI_conversations.md` before appending this entry. No other content was changed.
+- Verified a production-style local build with the installed Hugo v0.155.0 extended binary (`hugo --gc --minify --baseURL https://rirsc.github.io/`). Build passed in ~22 seconds: 679 pages, 13 paginator pages, 1119 non-page files, 10 static files, 1389 processed images.
+- Confirmed the only build warning is the known malformed GPS metadata image `/gallery/2025/IMG20251102162624.webp`; Hugo falls back to filename ordering as intended.
+- Verified the generated HTML uses `/css/styles.<fingerprint>.css`, `/js/theme-toggle.js?v=...`, `/js/mobile-etc-menu.js?v=...`, and `homeMode = "blog"`.
+- Noted review findings without changing site code: duplicate `<meta name="view-transition">` tags (head.html + inject/head.html), duplicate `<footer>` markup in the DOM (hidden via breakpoint CSS), stale root `works.html`, tracked `.hugo_build.lock`, `layouts/projects/single backup.html`, unreferenced `static/js/listenbrainz.js`, legacy unused layout partials/shortcodes, missing `rel="noopener"` on some `target="_blank"` links, leading space in the Bluesky footer href, and stale hover-arrow CSS for footer/sub-nav links.
+- No Git branch/commit/push changes were made (only this gitignored/backup documentation file was updated).
+
+**Next Steps:**
+- Await user direction for any cleanup, feature, or layout work.
+
+## 2026-12-20: Seamless Mobile ETC Pinned Page Glass
+
+**Technical Decisions & Code Changes:**
+- Fixed the visible hard seam between the mobile navbar glass and the pinned current-page label below ETC on selected subpages.
+- Root cause: the navbar glass (`::before` pseudo-element) and the pinned label each had their own `backdrop-filter` surface. Even with identical background/blur properties, two abutting surfaces sample the backdrop independently, creating a visible horizontal step at the navbar's bottom edge and a right-edge inset notch.
+- Unified both areas into one L-shaped glass surface on `.navbar::before` using a dynamic `clip-path: polygon(...)`:
+  - Top bar remains full width.
+  - Lower glass arm starts at the pinned label's left edge and extends flush to the viewport right edge, with the label text staying right-aligned at the content inset.
+  - The lower arm is clipped out while the ETC dropdown is open, preserving the existing full-width expanded menu glass behavior.
+- Extended `static/js/mobile-etc-menu.js` with `syncPinnedGlass()` to measure the pinned label and write `--etc-pin-left`, `--etc-pin-top`, and `--etc-glass-height` CSS variables; adds `.has-unified-etc-glass` only when a visible pinned label exists. Listens to resize, load, font readiness, and `ResizeObserver` for navbar/pinned label.
+- Disabled the pinned label's separate background and backdrop-filter only when `.has-unified-etc-glass` is active (progressive fallback keeps the old styling without JS).
+- Modified files: `assets/scss/style.scss`, `static/js/mobile-etc-menu.js`.
+
+**Verification:**
+- Tested with Playwright/Chromium at 375x667 (light and dark themes) on `/gallery/`, `/gallery/2024/`, `/quotes/`, `/pages/etc/digital-love/`, `/pages/etc/gigs/`, and `/pages/etc/books/`.
+- Pixel checks across the old seam row confirmed the color step is gone; glass is continuous across the navbar/label junction and to the right edge.
+- Verified expanded ETC menu still uses the full-width glass layer and pinned label becomes transparent; desktop layout unaffected; resizing mobile -> desktop -> mobile correctly toggles the unified class.
+- Production Hugo v0.155.0 build passes (`hugo --gc --minify --baseURL https://rirsc.github.io/`, 679 pages); only pre-existing malformed-metadata warning for `/gallery/2025/IMG20251102162624.webp`.
+
+**Next Steps:**
+- Review visually on a real mobile device/browser, especially Safari/WebKit validation of `clip-path` + `backdrop-filter`.
+- No commit or push performed; awaiting user approval.

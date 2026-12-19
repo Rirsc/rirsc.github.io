@@ -418,7 +418,7 @@ body.layout-wide #contentContainer #content {
         
         /* The Glass */
         /* Lowered opacity to 30% so the blur isn't hidden behind a solid color! */
-        background: color-mix(in srgb, var(--default_bg) 30%, transparent);
+        background: color-mix(in srgb, var(--default_bg) 50%, transparent);
         backdrop-filter: blur(12px);
         -webkit-backdrop-filter: blur(12px);
         transform: translate3d(0, 0, 0); /* Force hardware acceleration for Chrome on Android */

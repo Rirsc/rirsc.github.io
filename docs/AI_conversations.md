@@ -543,3 +543,34 @@
 **Next Steps:**
 - Review visually on a real mobile device/browser, especially Safari/WebKit validation of `clip-path` + `backdrop-filter`.
 - No commit or push performed; awaiting user approval.
+
+## 2026-12-20 (follow-up): ETC Menu Bottom Margin & Pinned Title Glass Padding
+
+**Technical Decisions & Code Changes:**
+- Fixed the clipped theme-toggle star symbol when expanding ETC on non-ETC pages (e.g. `/pages/works/`). Increased the open-menu mobile navbar glass height from `calc(100% + 6.57em)` to `calc(100% + 7.03em)` so the glass extends past the toggle with the same bottom margin as on ETC subpages.
+- Added left glass padding around the pinned current ETC page title: `syncPinnedGlass()` now measures the right inset (`navRect.right - pinRect.right`) and subtracts it from the pinned label's left position when setting `--etc-pin-left` (clamped at 0), so the unified L-shaped glass arm extends symmetrically to the left of the title.
+- Modified files: `assets/scss/style.scss`, `static/js/mobile-etc-menu.js`.
+
+**Verification:**
+- Playwright/Chromium geometry at 320, 375, 414, and 768px widths: open-menu glass bottom margin is 2.55px on `/pages/works/` vs 2.45px on `/gallery/`; star fully covered with no clipping across widths.
+- Verified pinned glass left padding of 12px on `/gallery/`, `/gallery/2024/`, `/quotes/`, `/pages/etc/digital-love/`, `/pages/etc/gigs/`, and `/pages/etc/books/` in light and dark themes.
+- Confirmed open ETC menu still uses full-width glass, desktop layout is unaffected, and mobile ? desktop resizing re-syncs the pinned glass variables.
+- Production Hugo v0.155.0 build passes (`hugo --gc --minify --baseURL https://rirsc.github.io/`, 679 pages); only the pre-existing malformed-metadata warning for `/gallery/2025/IMG20251102162624.webp`.
+
+**Next Steps:**
+- Review on a real mobile device, especially Safari/WebKit rendering of the combined `clip-path` + `backdrop-filter` glass.
+- No commit or push performed for this follow-up; awaiting user approval.
+
+### 2026-12-20 (follow-up tune): Pinned Glass Spacing Matched to Main Menu Words
+
+**Technical Decisions & Code Changes:**
+- Reduced the pinned current-page glass padding from the right content inset (12px) to half the gap between the main menu words (measured 16px -> 8px). `getPinnedGlassPad()` in `static/js/mobile-etc-menu.js` measures adjacent visible `#main-nav > li.mobile-only` links/summary rects and returns half the minimum word gap (fallback 8px).
+- Extended the mirroring L-shaped glass bottom by half that pad (4px) in `--etc-glass-height`, compensating for the line box's existing ~4.8px visual bottom space so the visible left and bottom padding match (~8.3?9.2px depending on glyph side bearings/descenders).
+- Modified file: `static/js/mobile-etc-menu.js` (no SCSS changes in this pass).
+
+**Verification:**
+- Pixel measurements at 375px across `/gallery/`, `/quotes/`, `/pages/etc/digital-love/`, `/pages/etc/gigs/`, `/pages/etc/books/`: left visual gap 8.48?9.22px, bottom visual gap 8.31?8.97px.
+- Geometry verified at 320, 375, 414, 768px: glass left extension 8px, bottom extension 4px, glass height 55.64px.
+- Expanded ETC menu margins unchanged (`/pages/works/` 2.55px, `/gallery/` 2.45px); desktop layout and mobile ? desktop resizing still work.
+- Production Hugo v0.155.0 build passes (679 pages); only pre-existing image metadata warning.
+- No commit or push performed; awaiting user approval.

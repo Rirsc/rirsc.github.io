@@ -500,3 +500,8 @@
 - Replaced the gallery year buttons' opaque fill with translucent, individually blurred glass backgrounds.
 - Applied the gallery's compact pagination styling to standard paginators such as BLOG, keeping their existing right-aligned position and marking the current page with `aria-current`.
 - Set the standard pagination hover/focus background explicitly to the accent color so the contrasting number remains visible.
+
+## 2026-12-19: Mobile ETC Current-Page Glass
+- Applied the main navbar's translucent background and 12px blur to the pinned current-page label below ETC on mobile, keeping the effect confined to the label.
+- Added the button tag's half-margin padding to the glass label without its border or other button styling.
+- Disabled the label's separate glass layer while ETC is expanded, so it blends into the navbar's extended glass background.

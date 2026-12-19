@@ -654,7 +654,7 @@ body.layout-wide #contentContainer #content {
     }
 
     .navbar:has(.mobile-current-etc-page)::before {
-        height: calc(100% + 1.5em);
+      //  height: calc(100% + 1.8em);
     }
 
     .navbar:has(.mobile-etc-menu[open]):has(.mobile-current-etc-page)::before {
@@ -714,7 +714,7 @@ body.layout-wide #contentContainer #content {
             padding: 0;
             position: absolute;
             right: 0;
-            top: calc(100% + 8px);
+           // top: calc(100% + 8px);
             transform: none;
             width: max-content;
             z-index: 1001;
@@ -764,6 +764,8 @@ body.layout-wide #contentContainer #content {
         --mobile-etc-gap: 5px;
 
         #main-nav > & > .mobile-current-etc-page {
+            background: color-mix(in srgb, var(--default_bg) 50%, transparent);
+            backdrop-filter: blur(12px);
             display: block;
             font-size: 0.8em;
             line-height: 1.2em;
@@ -771,9 +773,16 @@ body.layout-wide #contentContainer #content {
             position: absolute;
             right: 0;
             text-align: right;
-            top: calc(100% + var(--mobile-etc-gap));
+           // top: calc(100% + var(--mobile-etc-gap));
             white-space: nowrap;
             z-index: 1002;
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        #main-nav > &:has(> .mobile-etc-menu[open]) > .mobile-current-etc-page {
+            background: transparent;
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
         }
 
         &:has(> .mobile-current-etc-page) .etc-sub-nav {
@@ -1128,7 +1137,7 @@ blockquote {
     span {
         align-items: center;
         background: transparent;
-        border-radius: 4px;
+        //border-radius: 4px;
         color: var(--default_dim_fg);
         display: inline-flex;
         font-size: 0.75em;
@@ -2545,7 +2554,7 @@ video {
      //background: color-mix(in srgb, var(--default_bg) 75%, transparent);
      backdrop-filter: blur(12px);
      -webkit-backdrop-filter: blur(12px);
-     border-radius: 4px;
+     //border-radius: 4px;
      //box-shadow: $shadow;
      display: flex;
      //gap: 5px;
@@ -2565,7 +2574,7 @@ video {
          align-items: center;
         // background: var(--default_bg);
         //border: 1px solid var(--default_stroke);
-         border-radius: 4px;
+        // border-radius: 4px;
         // box-sizing: border-box;
          color: var(--default_dim_fg);
          display: inline-flex;

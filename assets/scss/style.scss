@@ -159,6 +159,8 @@ $symbols_font: {{ .Site.Params.fontFamily | default "Arial" }};
 // $content_width: {{ .Site.Params.contentWidth | default "800px" }};
 $border_radius: 0px;
 $margin: 12px;
+$mobile_navbar_height: 34.36px; // Mobile fixed navbar height (5px padding + 1.2em nav row)
+$mobile_pinned_label_height: 17.28px; // Pinned ETC label line box (0.8em font-size * 1.2em line-height)
 
 $base_font_size: 18px;
 $title_font_mult: {{ .Site.Params.titleFontSizeMultiplier | default 1.0 }};
@@ -848,6 +850,46 @@ body.layout-wide #contentContainer #content {
         height: 1em !important;
         padding: 0 !important;
         margin: 0 !important;
+    }
+}
+
+/* Mobile top spacing: clear fixed navbar + pinned label, then add one $margin unit */
+@media (max-width: 768px) {
+    #contentContainer {
+        padding-top: calc(#{$mobile_navbar_height} + #{$margin});
+    }
+
+    body:has(.mobile-current-etc-page) #contentContainer {
+        padding-top: calc(#{$mobile_navbar_height} + #{$mobile_pinned_label_height} + #{$margin});
+    }
+
+    /* Clear first-block top margins so every page starts at the same mobile offset */
+    #content > *:first-child,
+    #content main > *:first-child,
+    #content .card > *:first-child,
+    .project-content > *:first-child,
+    .project-content > .grid-layout > *:first-child,
+    #content main > *:first-child > *:first-child,
+    #content .card > *:first-child > *:first-child,
+    .project-content > *:first-child > *:first-child,
+    .project-content > .grid-layout > *:first-child > *:first-child,
+    /* Some markdown pages start with an inline <style> block before the first heading */
+    #content .card > style:first-child + *,
+    #content .card > *:first-child > style:first-child + *,
+    #content main > *:first-child > style:first-child + *,
+    #content main > *:first-child > *:first-child > style:first-child + *,
+    .project-content > *:first-child > style:first-child + * {
+        margin-top: 0 !important;
+    }
+
+    /* Keep gallery and first quote top spacing consistent with other mobile pages */
+    .gallery-year-navigation + .gallery-grid {
+        margin-top: 0 !important;
+    }
+
+    .quotes > .column:not(.empty):first-child .quote,
+    .quotes > .column.empty + .column:not(.empty) .quote {
+        margin-top: 0 !important;
     }
 }
 
@@ -2489,7 +2531,7 @@ video {
 // to match the padding of the #content section used in posts.
 @media (max-width: 768px) {
   .project {
-    padding-top: 12px;
+    padding-top: 0; /* Top spacing handled by #contentContainer */
     padding-bottom: 12px;
   }
 }

@@ -227,7 +227,8 @@
 - Safely merged the \	hemes/hugo-ficurinia\ folder into the root repository, skipping any files that already had root overrides to preserve user customizations.
 - Removed the \hugo-ficurinia\ theme setting from \hugo.toml\.
 - Deleted the \	hemes/hugo-ficurinia\ directory.
-- Added \public/\ and \esources/\ to \.gitignore\ and untracked them from git to resolve zombie caching issues on GitHub Pages deployments.
+- Added \public/\ and \
+esources/\ to \.gitignore\ and untracked them from git to resolve zombie caching issues on GitHub Pages deployments.
 - Verified the site compiles successfully and pushed the branch to GitHub.
 
 
@@ -572,5 +573,23 @@
 - Pixel measurements at 375px across `/gallery/`, `/quotes/`, `/pages/etc/digital-love/`, `/pages/etc/gigs/`, `/pages/etc/books/`: left visual gap 8.48?9.22px, bottom visual gap 8.31?8.97px.
 - Geometry verified at 320, 375, 414, 768px: glass left extension 8px, bottom extension 4px, glass height 55.64px.
 - Expanded ETC menu margins unchanged (`/pages/works/` 2.55px, `/gallery/` 2.45px); desktop layout and mobile ? desktop resizing still work.
+- Production Hugo v0.155.0 build passes (679 pages); only pre-existing image metadata warning.
+- No commit or push performed; awaiting user approval.
+
+
+### 2026-12-20 (mobile top margin tuning): Reduced Page-Top Spacing Across Mobile Pages
+
+**Technical Decisions & Code Changes:**
+- Mobile-only (`max-width: 768px`) top spacing now clears the fixed mobile navbar (`$mobile_navbar_height: 34.36px`) plus one site spacing unit (`$margin: 12px`) -> `padding-top: 46.36px`. Pinned ETC subpages also clear the pinned label line box (`$mobile_pinned_label_height: 17.28px`) -> `padding-top: 63.64px`, keeping the same 12px gap below the pinned label as standard pages have below the navbar.
+- Reset first-block top margins on mobile so page types start at the same offset: direct/nested first children inside `#content`, `main`, `.card`, and `.project-content`, plus cases where markdown emits an inline `<style>` before the first heading.
+- Removed extra mobile `.project` top padding (now `padding-top: 0`, bottom padding unchanged).
+- Mobile gallery grid top margin (`3em`) reset to 0 and first quote random `margin-top` reset to 0 so `/gallery/` and `/quotes/` content starts below the pinned label at the same 12px spacing; subsequent quote masonry offsets remain intact.
+- Tablet (`769?1023px`) and desktop (`>=1024px`) spacing/layout left unchanged.
+- Modified file: `assets/scss/style.scss`.
+
+**Verification:**
+- At 320, 375, 414, and 768px across `/`, `/blog/`, blog post, `/pages/works/`, `/pages/info/`, `/pages/about/`, `/projects/`, `/projects/lab/`, `/projects/omada/`, `/gallery/`, `/quotes/`, `/pages/etc/`, `/pages/etc/gigs/`, `/pages/etc/books/`, `/pages/etc/digital-love/`: standard pages content top `46.4px` (12px below navbar), pinned ETC pages content top `63.6px` (12px below pinned label bottom `51.6px`).
+- 375px blog post title ink top measured at ~48px CSS, just below the green reference mark (line at ~44?47px in the user's 375x667 screenshot).
+- ETC pinned glass geometry and expanded-menu margins unchanged (`/pages/works/` 2.55px, `/gallery/` 2.45px); no horizontal overflow at 320/375/414/768.
 - Production Hugo v0.155.0 build passes (679 pages); only pre-existing image metadata warning.
 - No commit or push performed; awaiting user approval.

@@ -11,6 +11,7 @@ tags:
 There are never enough newsletters to add to your rss; here is a dump truck of newsletters: [Your favorite newsletter’s favorite newsletters](https://linksiwouldgchatyou.substack.com/p/your-favorite-newsletters-favorite) by [Caitlin Dewey](https://linksiwouldgchatyou.substack.com/)
 
 {{< smalldivider  >}}
+
 It sounds a bit naif, but the term is neat: [Omnivorous curiosity](https://arbesman.substack.com/p/personal-philosophy)
 
 
@@ -23,6 +24,7 @@ It sounds a bit naif, but the term is neat: [Omnivorous curiosity](https://arbes
 Which connects smartly to [Veil of Progress](https://arbesman.substack.com/p/living-with-the-veil-of-progress) and basically consists of having long-term humility. 
 
 {{< smalldivider  >}}
+
 [All Living things](https://store.steampowered.com/app/3681340/All_Living_Things/) has one of the best art direction I have seen in any videogame. It looks like handmade clay, but its all Blender. Follow [saint vulture](https://bsky.app/profile/did:plc:hd57uwwrtwqkxhhorsrd2cjr) if you want to get more insights (and sick medieval references from time to time).
 
 
@@ -37,7 +39,9 @@ Which connects smartly to [Veil of Progress](https://arbesman.substack.com/p/liv
 
 
 {{< smalldivider  >}}
+
 If you know me, you know that I am not the biggest fan of rounded edges on digital screens. So [this](https://www.creativebloq.com/web-design/ux-ui/of-course-designers-are-losing-it-over-apples-corner-radiuses-in-macos-tahoe) gave me a bit of a :_) 
 
 {{< smalldivider  >}}
+
 And more about designing stuff: this time a clip of the minds and decisions behind building [Ableton Push 3](https://www.youtube.com/watch?v=lgF4IhWkan8)

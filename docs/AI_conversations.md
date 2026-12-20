@@ -593,3 +593,53 @@ esources/\ to \.gitignore\ and untracked them from git to resolve zombie caching
 - ETC pinned glass geometry and expanded-menu margins unchanged (`/pages/works/` 2.55px, `/gallery/` 2.45px); no horizontal overflow at 320/375/414/768.
 - Production Hugo v0.155.0 build passes (679 pages); only pre-existing image metadata warning.
 - No commit or push performed; awaiting user approval.
+
+## 2026-12-20 (spacing follow-up): Mobile Top Gap Tune, Site-Wide Vertical Margin Audit & Clean smalldivider
+
+**Technical Decisions & Code Changes:**
+- Increased the mobile-only page-top gap after the 12px gap (`46.36px` standard / `63.64px` pinned) looked too close to the menu: added `$mobile_top_gap: $margin * 1.5` (18px), giving `padding-top: 52.36px` on standard pages and `69.64px` on pinned ETC pages. Desktop top padding (`40px`) unchanged.
+- Scoped desktop/mobile first-child margin resets to direct children of `main > .card` instead of any `.card` descendant. This stops list-entry cards nested inside `.list-expanded-block` from losing their first body-paragraph top margin while keeping every page type top-aligned.
+- Removed the global `article, .articlePreview { margin-bottom: 8em; }` (144px mobile / 160px desktop) that caused huge blog-entry gaps and unwanted bottom margins on gallery/quote `<article>` elements.
+- Added layout-owned spacing via `$space_block: $margin * 3` (36px):
+  - `.list-expanded-block { margin-bottom: 36px; }`
+  - `.list-expanded-block > .card.single { margin-top: 12px; > div > :first-child { margin-top: 0; } }` so list date -> excerpt is an explicit 12px.
+  - `#content main > .card.single { margin-bottom: 36px; }` for standalone single pages before tags/footer.
+  - `.card.single > .date { margin-bottom: 12px; }` and `.date + div > :first-child { margin-top: 0; }` for explicit single-post date -> body spacing.
+- Mobile gallery/quote article items now stack with the 20px grid gap (no inherited 144px article bottom margin); mobile `.quotes .quote` top margins are zeroed so inline masonry offsets are desktop-only.
+- Replaced the `smalldivider` shortcode's hidden `<center>` glyph hack with clean block markup `<div class="smalldivider" aria-hidden="true"></div>` and `.smalldivider { height: 12px; }`. Paragraph-to-paragraph gaps collapse to 12px bottom + 12px block + 12px top = 36px, preserving a larger intentional break between unrelated paragraphs while related paragraphs stay 12px apart.
+- Inserted 20 blank lines after shortcode calls in 7 markdown files (`250511`, `250518`, `250608`, `250615`, `250622`, `250629`, `250803`) so Hugo emits the block outside markdown `<p>` wrappers. All 68 shortcode occurrences across 21 files are now blank-line isolated; source files remain UTF-8 without BOM and CRLF.
+
+**Verification:**
+- Playwright/Chromium audits at 320, 375, 414, 768, 1024, and 1440px across `/`, `/blog/`, pagination, single posts, `/pages/info/`, `/pages/about/`, `/pages/works/`, `/projects/omada/`, `/projects/lab/`, `/gallery/`, `/quotes/`, and ETC subpages.
+- Mobile content top verified at `52.36px` standard and `69.64px` pinned ETC; desktop content top remains `40px`; no horizontal overflow at any tested width.
+- Single post date -> body `12px`; home list entries date -> excerpt `12px`; gap between expanded list entries `36px`; standalone article bottom before tags/footer `36px`.
+- All 21 divider-containing pages at 375px and 1440px: 0 `<center>` elements, 0 dividers nested in `<p>`, 0 empty paragraphs, 0 stray text nodes; paragraph-paragraph divider gaps are a uniform 36px. Larger/smaller gaps adjacent to blockquotes, lists, media, or grids are their natural margins plus the 12px divider.
+- Regression check: unified pinned ETC glass geometry unchanged, open ETC menu bottom margins remain 2.45px (`/gallery/`, `/pages/etc/digital-love/`) and 2.55px (`/pages/works/`); theme toggle switches dark -> light; resize 375 -> 1440 -> 375 restores `69.64px` mobile pinned padding and `40px` desktop padding; no overflow.
+- Production Hugo v0.155.0 build passes (`hugo --gc --minify --baseURL https://rirsc.github.io/`, 679 pages, 1389 processed images); only pre-existing malformed-metadata warning for `/gallery/2025/IMG20251102162624.webp` (PowerShell surfaces stderr warning as exit code 1). Dev server was rebuilt back to local mode after the build.
+- Modified files: `assets/scss/style.scss`, `layouts/shortcodes/smalldivider.html`, and the 7 content markdown files above.
+- No branch, commit, or push performed; awaiting user approval.
+
+**Next Steps:**
+- Review the mobile top gap (18px below navbar/pinned label) and new 36px list-entry break on a real device.
+- Suggest committing these changes as one atomic spacing/smalldivider commit once approved.
+## 2026-12-20 (follow-up): Restored Article Spacing for Blog Entries, Gallery, Quotes & Quote Pagination
+
+**User Feedback & Decisions:**
+- User preferred the pre-audit article margin behavior on GALLERY and QUOTES, wanted more top spacing before the QUOTES pagination (it was touching the last quote), and asked to bring back the space between blog entries.
+- Restored `margin-bottom: 8em` on the general `article, .articlePreview` rule so the original spacing returns to the affected layouts:
+  - Blog list entries: gap between expanded entries is back to 144px mobile / 160px desktop.
+  - Gallery items: vertical spacing between photos is back to the original rhythm (grid row gap + 8em article margin; 164px mobile / 180px desktop between successive rows).
+  - Quote cards: vertical spacing between cards is back to the original rhythm (164px mobile / 180px desktop between rows), and the last quote's 8em bottom margin restores 144px mobile / 160px desktop of space before the QUOTES pagination instead of touching.
+- Kept the newer standalone single-post override (`#content main > .card.single { margin-bottom: $space_block; }` = 36px), the explicit 12px date -> body spacing, the clean `<div class="smalldivider">` 12px block / 36px paragraph break, and mobile top padding (52.36px standard / 69.64px pinned ETC).
+
+**Verification:**
+- Playwright/Chromium at 375px and 1440px:
+  - Home list entry gap: 144px mobile / 160px desktop.
+  - Quotes card gap: 164px mobile / 180px desktop; pagination top gap: 144px mobile / 160px desktop, no longer touching.
+  - Gallery item margins: 144px mobile / 160px desktop with original row rhythm.
+  - Standalone single post still has 36px bottom gap before tags/footer, 12px date -> body gap, and 12px divider height.
+  - No horizontal overflow at either width.
+
+**Next Steps:**
+- Review the restored spacing on mobile; values can be tuned if the original 8em gap feels too large on any one layout.
+- No branch, commit, or push performed; awaiting user approval.

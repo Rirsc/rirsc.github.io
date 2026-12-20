@@ -161,6 +161,8 @@ $border_radius: 0px;
 $margin: 12px;
 $mobile_navbar_height: 34.36px; // Mobile fixed navbar height (5px padding + 1.2em nav row)
 $mobile_pinned_label_height: 17.28px; // Pinned ETC label line box (0.8em font-size * 1.2em line-height)
+$mobile_top_gap: $margin * 1.5; // Breathing room below the mobile navbar or pinned ETC label
+$space_block: $margin * 3; // Spacing between expanded list entries and after standalone articles
 
 $base_font_size: 18px;
 $title_font_mult: {{ .Site.Params.titleFontSizeMultiplier | default 1.0 }};
@@ -386,7 +388,7 @@ body.layout-wide #contentContainer #content {
     
     #content > *:first-child,
     #content main > *:first-child,
-    #content .card > *:first-child,
+    #content main > .card > *:first-child,
     .project-content > *:first-child,
     .project-content > .grid-layout > *:first-child {
         margin-top: 0 !important;
@@ -853,42 +855,43 @@ body.layout-wide #contentContainer #content {
     }
 }
 
-/* Mobile top spacing: clear fixed navbar + pinned label, then add one $margin unit */
+/* Mobile top spacing: clear fixed navbar + pinned label, then add a comfortable gap */
 @media (max-width: 768px) {
     #contentContainer {
-        padding-top: calc(#{$mobile_navbar_height} + #{$margin});
+        padding-top: calc(#{$mobile_navbar_height} + #{$mobile_top_gap});
     }
 
     body:has(.mobile-current-etc-page) #contentContainer {
-        padding-top: calc(#{$mobile_navbar_height} + #{$mobile_pinned_label_height} + #{$margin});
+        padding-top: calc(#{$mobile_navbar_height} + #{$mobile_pinned_label_height} + #{$mobile_top_gap});
     }
 
-    /* Clear first-block top margins so every page starts at the same mobile offset */
+    /* Clear first-block top margins so every page starts at the same mobile offset.
+       Scope card selectors to direct children of main so nested list-entry cards
+       keep their own date -> content spacing. */
     #content > *:first-child,
     #content main > *:first-child,
-    #content .card > *:first-child,
+    #content main > .card > *:first-child,
     .project-content > *:first-child,
     .project-content > .grid-layout > *:first-child,
     #content main > *:first-child > *:first-child,
-    #content .card > *:first-child > *:first-child,
+    #content main > .card > *:first-child > *:first-child,
     .project-content > *:first-child > *:first-child,
     .project-content > .grid-layout > *:first-child > *:first-child,
     /* Some markdown pages start with an inline <style> block before the first heading */
-    #content .card > style:first-child + *,
-    #content .card > *:first-child > style:first-child + *,
+    #content main > .card > style:first-child + *,
+    #content main > .card > *:first-child > style:first-child + *,
     #content main > *:first-child > style:first-child + *,
     #content main > *:first-child > *:first-child > style:first-child + *,
     .project-content > *:first-child > style:first-child + * {
         margin-top: 0 !important;
     }
 
-    /* Keep gallery and first quote top spacing consistent with other mobile pages */
+    /* Keep gallery and quote items evenly stacked; masonry offsets are desktop-only */
     .gallery-year-navigation + .gallery-grid {
         margin-top: 0 !important;
     }
 
-    .quotes > .column:not(.empty):first-child .quote,
-    .quotes > .column.empty + .column:not(.empty) .quote {
+    .quotes .quote {
         margin-top: 0 !important;
     }
 }
@@ -1017,6 +1020,8 @@ footer .footer-right {
 }
 
 article, .articlePreview {
+    /* Restore the original breathing room between list entries, gallery photos,
+       and quote cards. Standalone single posts override this below. */
     margin-bottom: 8em;
     img {
         margin: auto;
@@ -1330,6 +1335,14 @@ h6 {font-size: 1.0 * $base_font_size * $title_font_mult;}
     {{ end }}
 
     &.single {
+        > .date {
+            margin-bottom: $margin;
+        }
+
+        > .date + div > :first-child {
+            margin-top: 0;
+        }
+
         {{ if (.Site.Params.bigArticleTitle | default false) }}
             h1 {
                 font-size: #{2.2 * $base_font_size * $title_font_mult};
@@ -2243,6 +2256,23 @@ input {
 //     margin-bottom: $margin*10;
 // }
 
+.list-expanded-block {
+    margin-bottom: $space_block;
+
+    > .card.single {
+        margin-top: $margin;
+
+        > div > :first-child {
+            margin-top: 0;
+        }
+    }
+}
+
+/* Standalone single pages keep a consistent gap before tags/footer */
+#content main > .card.single {
+    margin-bottom: $space_block;
+}
+
 .list-expanded-title {
     //font-family: Courier, monospace;
     text-transform: uppercase;
@@ -2458,6 +2488,13 @@ video {
 
 .separator-small {
     height: 75px; /* Adjust the height as needed */
+}
+
+/* Invisible break from shortcodes/smalldivider.html.
+   Paragraph margins collapse around it, so its height adds extra space between
+   unrelated paragraphs while related paragraphs stay one $margin apart. */
+.smalldivider {
+    height: $margin;
 }
 
 /* Hide the separator on smaller screens */

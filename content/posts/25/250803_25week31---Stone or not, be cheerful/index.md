@@ -15,6 +15,7 @@ tags:
 And here are [5 science facts that come from simply watching the Moon](https://bigthink.com/starts-with-a-bang/5-science-facts-moon/) (lame clickbait, but its worth the trip).
 
 {{< smalldivider  >}}
+
 Whatever you feel like, try to[ “Be Cheerful and Live Your Life”](https://www.openculture.com/2025/07/archaeologists-discover-a-2400-year-old-skeleton-mosaic.html) and/or [“[..] get the pleasure of the food you eat hastily with death.”](https://www.tumblr.com/fuckyeaharchaeology/144484373887/ancient-skeleton-mosaic-interpreted).
 
 

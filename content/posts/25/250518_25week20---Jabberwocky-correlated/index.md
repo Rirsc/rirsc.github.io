@@ -17,15 +17,19 @@ The first stanza to what would become [Jabberwocky](https://en.wikipedia.org/wik
 > 
 
 {{< smalldivider  >}}
+
 [The World Record for the Shortest Math Article: 2 Words](https://www.openculture.com/2025/05/the-world-record-for-the-shortest-math-article.html) And John Conway was involved, of course he was.
 
 {{< smalldivider  >}}
+
 Correlations are overused these days, primarily to reduce complex social problems into basic and extreme narratives. These are later transformed into political benefits for buffoons. Anyhow, this site is mostly for the lolz, and it does create some funny [spurious correlations](https://www.tylervigen.com/spurious-correlations)
 
 {{< smalldivider  >}}
+
 [Place your cursor anywhere and wait](https://pointerpointer.com/)
 
 {{< smalldivider  >}}
+
 [Neal.fun](http://Neal.fun) is probably one of the most famous people in creating these little games easy to share and equally fun and educational. In his internet artifacts, you can find an enormous amount of internet history facts, like [the earliest lol](https://neal.fun/internet-artifacts/earliest-lol/)
 
 

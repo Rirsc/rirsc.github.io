@@ -2283,6 +2283,21 @@ input {
     text-decoration: none;  
 }
 
+/* Mobile-only compact metadata for expanded blog list entries */
+@media (max-width: 768px) {
+    .list-expanded-block {
+        .list-expanded-title {
+            font-size: 1rem;
+            line-height: 1.05;
+        }
+
+        > .date {
+            font-size: 16px;
+            line-height: 1.05;
+        }
+    }
+}
+
 //Ric added at the shortcode video.html
 video {
     display: block; /* Ensure the video behaves like a block element */

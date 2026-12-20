@@ -679,3 +679,23 @@ esources/\ to \.gitignore\ and untracked them from git to resolve zombie caching
 
 **Next Steps:**
 - Review mobile light/dark glass appearance and hover state; no branch, commit, or push performed.
+## 2026-12-20 (follow-up): Mobile Compact Title/Date in Expanded Blog List
+**Task:** Make the title and date in expanded blog list entries much smaller and tighter on mobile only, keeping the title uppercase.
+
+**Changes:**
+- `assets/scss/style.scss`: added a `@media (max-width: 768px)` block scoped to `.list-expanded-block`:
+  - `.list-expanded-title`: `font-size: 0.85rem` (15.3px, was 21.6px), `line-height: 1.05` (was 1.3).
+  - `> .date`: `font-size: 0.72rem` (12.96px, was 19.8px), `line-height: 1.05`.
+  - Title remains uppercase via the existing `text-transform: uppercase`; desktop values unchanged.
+
+**Verification:**
+- Playwright Chrome: mobile 390px title 15.3px / line-height 16.05px, date 12.96px / 13.6px, uppercase retained; desktop 1440px still 21.6px / 19.8px.
+- Hugo build exits 0.
+
+**Next Steps:**
+- User may choose a less aggressive h6/p-size variant (18px) or an even smaller micro variant; current compact values are easy to tune.
+### 2026-12-20 (follow-up tune): Mobile Expanded List Title/Date = 18px
+- After the compact trial (15.3px / 13px) was judged too small, updated `@media (max-width: 768px) .list-expanded-block` so both `.list-expanded-title` and `> .date` use `font-size: 1rem` (18px, matching p size) while keeping `line-height: 1.05` (18.9px) and uppercase title.
+- Verified with Playwright: mobile title/date both 18px / 18.9px; desktop unchanged (21.6px / 19.8px). Hugo build exits 0.
+### 2026-12-20 (follow-up tune): Mobile Expanded List Date = 16px
+- Mobile-only `.list-expanded-block > .date` changed to `font-size: 16px` (line-height 1.05 = 16.8px); expanded-list title remains 18px on mobile and desktop values unchanged (21.6px / 19.8px).

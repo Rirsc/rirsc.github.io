@@ -643,3 +643,21 @@ esources/\ to \.gitignore\ and untracked them from git to resolve zombie caching
 **Next Steps:**
 - Review the restored spacing on mobile; values can be tuned if the original 8em gap feels too large on any one layout.
 - No branch, commit, or push performed; awaiting user approval.
+
+## 2026-12-20 (follow-up): Blog Post Title Template Migration
+**Task:** Move the `YYweekNN` week marker out of every blog post title into a separate `subtitle` front-matter field, following the `25week31` reference post.
+
+**Changes:**
+- Updated 16 weekly posts under `content/posts/22`, `content/posts/24` and `content/posts/25`:
+  - `title: "YYweekNN - Rest of title"` -> `title: "Rest of title"` + `subtitle: "YYweekNN"` (placed right after `title`, matching the reference).
+  - Normalized `25Week03` to lowercase `25week03` in the subtitle for consistency.
+  - Quoted previously unquoted titles (`24week16`, `24week22`) for consistency; preserved UTF-8 accents (Carcáscara) and CRLF line endings.
+- Non-week-titled posts left untouched (18 posts).
+- No layout changes: `subtitle` is stored only for future use (not rendered yet, same as the reference post).
+
+**Verification:**
+- `git diff` shows only the 2-line front-matter change per post (plus the pre-existing reference post and `data/colors.yml` changes).
+- `hugo --destination <temp>` builds with exit code 0; rendered `<title>` and `<h1>` show the title without the week prefix.
+
+**Next Steps:**
+- Suggest committing these front-matter updates; no branch, commit, or push performed.

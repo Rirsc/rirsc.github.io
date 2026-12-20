@@ -1,5 +1,6 @@
 ---
-title: "25Week03 - Evil meta, k-punk and online countercoulture"
+title: "Evil meta, k-punk and online countercoulture"
+subtitle: "25week03"
 date: 2025-01-19
 tags:
 - weekly

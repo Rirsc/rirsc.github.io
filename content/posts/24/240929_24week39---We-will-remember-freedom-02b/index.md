@@ -1,5 +1,6 @@
 ---
-title: "24week39 - We will remember freedom 02b"
+title: "We will remember freedom 02b"
+subtitle: "24week39"
 date: 2024-09-29
 tags:
 - weekly

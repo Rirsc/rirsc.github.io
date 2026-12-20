@@ -1,5 +1,6 @@
 ---
-title: "25week23 - Streams and rocks and rascainfiernos"
+title: "Streams and rocks and rascainfiernos"
+subtitle: "25week23"
 date: 2025-06-08
 tags:
 - weekly

@@ -1,5 +1,6 @@
 ---
-title: "25week09 - Flip a real coin, find a labyrinth, review the html"
+title: "Flip a real coin, find a labyrinth, review the html"
+subtitle: "25week09"
 date: 2025-03-02
 tags:
 - weekly

@@ -1,5 +1,6 @@
 ---
-title: "25week19 - At full speed close the edge"
+title: "At full speed close the edge"
+subtitle: "25week19"
 date: 2025-05-11
 tags:
 - weekly

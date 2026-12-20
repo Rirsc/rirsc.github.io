@@ -1,5 +1,6 @@
 ---
-title: 24week16 - sBach and the LatentScape
+title: "sBach and the LatentScape"
+subtitle: "24week16"
 date: 2024-04-21
 tags:
 - weekly

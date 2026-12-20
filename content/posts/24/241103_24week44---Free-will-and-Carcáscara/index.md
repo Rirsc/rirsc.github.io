@@ -1,5 +1,6 @@
 ---
-title: "24week44 - Free will & Carcáscara"
+title: "Free will & Carcáscara"
+subtitle: "24week44"
 date: 2024-11-03
 tags:
 - weekly

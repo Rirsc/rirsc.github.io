@@ -1,5 +1,6 @@
 ---
-title: "25week24 - Omnivorous curiosity and all"
+title: "Omnivorous curiosity and all"
+subtitle: "25week24"
 date: 2025-06-15
 tags:
 - weekly

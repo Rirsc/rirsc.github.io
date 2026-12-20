@@ -1,5 +1,6 @@
 ---
-title: "25week25 - Perfumes and textiles"
+title: "Perfumes and textiles"
+subtitle: "25week25"
 date: 2025-06-22
 tags:
 - weekly

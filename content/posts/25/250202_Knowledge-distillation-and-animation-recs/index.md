@@ -1,5 +1,6 @@
 ---
-title: "25week05 - Knowledge distillation and animation recs"
+title: "Knowledge distillation and animation recs"
+subtitle: "25week05"
 date: 2025-02-02
 tags:
 - weekly

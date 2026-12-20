@@ -1,5 +1,6 @@
 ---
-title: "25week06 - Quantum foam and animated postcards"
+title: "Quantum foam and animated postcards"
+subtitle: "25week06"
 date: 2025-02-09
 tags:
 - weekly

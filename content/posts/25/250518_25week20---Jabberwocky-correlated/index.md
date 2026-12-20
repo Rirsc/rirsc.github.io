@@ -1,5 +1,6 @@
 ---
-title: "25week20 - Jabberwocky correlated"
+title: "Jabberwocky correlated"
+subtitle: "25week20"
 date: 2025-05-18
 tags:
 - weekly

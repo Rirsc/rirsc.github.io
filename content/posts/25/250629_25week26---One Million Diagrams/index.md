@@ -1,5 +1,6 @@
 ---
-title: "25week26 - One Million Diagrams"
+title: "One Million Diagrams"
+subtitle: "25week26"
 date: 2025-06-29
 tags:
 - weekly

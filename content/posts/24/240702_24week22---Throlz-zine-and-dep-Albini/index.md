@@ -1,5 +1,6 @@
 ---
-title: 24week22 - Trholz zine and dep Albini
+title: "Trholz zine and dep Albini"
+subtitle: "24week22"
 date: 2024-07-02
 tags:
 - weekly

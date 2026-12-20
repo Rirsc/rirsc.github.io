@@ -1,5 +1,6 @@
 ---
-title: "25week31 - Stone or not, be cheerful"
+title: "Stone or not, be cheerful"
+subtitle: "25week31" 
 date: 2025-08-03
 tags:
 - weekly

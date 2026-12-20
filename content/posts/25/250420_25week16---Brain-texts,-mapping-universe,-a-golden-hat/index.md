@@ -1,5 +1,6 @@
 ---
-title: "25week16 - Brain texts. Mapping universe. A golden hat"
+title: "Brain texts. Mapping universe. A golden hat"
+subtitle: "25week16"
 date: 2025-04-20
 tags:
 - weekly

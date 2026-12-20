@@ -1,5 +1,6 @@
 ---
-title: "22week01 - Moravec and how to Forming"
+title: "Moravec and how to Forming"
+subtitle: "22week01"
 date: 2022-01-09
 tags:
 - weekly

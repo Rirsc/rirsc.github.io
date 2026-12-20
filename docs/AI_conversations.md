@@ -661,3 +661,21 @@ esources/\ to \.gitignore\ and untracked them from git to resolve zombie caching
 
 **Next Steps:**
 - Suggest committing these front-matter updates; no branch, commit, or push performed.
+## 2026-12-20 (follow-up): Gallery Year Navigation Glass + Footer Stop
+**Task:** Make the gallery year navigation follow the main menu glass logic, and prevent it from overlapping the footer at the bottom of a year page.
+
+**Changes:**
+- `assets/scss/style.scss`:
+  - Restored `background: color-mix(in srgb, var(--default_bg) 75%, transparent)` on `#pageNavigation.gallery-year-navigation` and added `transform: translate3d(0, 0, 0)` to mirror the mobile `.navbar::before` glass logic (kept `backdrop-filter: blur(24px)`).
+  - Switched the nav from `position: fixed` to `position: sticky; bottom: 16px` with auto horizontal margins instead of `left: 50%` / `translateX(-50%)`; removed the desktop `left: calc(50% + 125px)` offset.
+  - Hover/focus on year links now uses the accent background (same as the other pagination) so `--default_bg` text stays readable over the new glass tint.
+  - Updated the gallery grid top-margin selector from `.gallery-year-navigation + .gallery-grid` to `.gallery > .gallery-grid`.
+- `layouts/partials/gallery/feed.html`: moved the year navigation after the gallery grid/empty state so the sticky element's natural position is at the end of the gallery section, above the footer.
+
+**Verification (Hugo build + Playwright Chrome):**
+- Mobile 390x843 gallery/2025: nav sticky at bottom while scrolling (16px gap), computed background `color(srgb ... / 0.75)`, `blur(24px)`; at page bottom nav bottom is 12px above footer top and exactly matches the blog pagination position (nav bottom ~573.1 / footer ~585.1 / hr ~633.1 vs blog 573.9 / 585.9 / 633.9).
+- Desktop 1440x900: nav stays horizontally centered in the content column.
+- `hugo` build exits 0.
+
+**Next Steps:**
+- Review mobile light/dark glass appearance and hover state; no branch, commit, or push performed.

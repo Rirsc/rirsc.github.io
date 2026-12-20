@@ -13,16 +13,6 @@
 {{- $galleryItems = sort $galleryItems "sortKey" "desc" -}}
 
 <section class="gallery">
-    <nav id="pageNavigation" class="gallery-year-navigation" aria-label="Gallery years">
-        {{- range $yearPage := $yearPages }}
-            {{- if eq $yearPage.RelPermalink $page.RelPermalink }}
-                <span aria-current="page" aria-label="{{ $yearPage.Title }}">{{ substr $yearPage.Title 2 }}</span>
-            {{- else }}
-                <a href="{{ $yearPage.RelPermalink }}" aria-label="{{ $yearPage.Title }}">{{ substr $yearPage.Title 2 }}</a>
-            {{- end }}
-        {{- end }}
-    </nav>
-
     {{- if $galleryItems }}
         {{- $layoutScratch := newScratch }}
         {{- $layoutScratch.Set "pairCount" 0 }}
@@ -104,4 +94,14 @@
     {{- else }}
         <p class="gallery-empty">No photos yet for {{ $page.Title }}. Add photos to this year&apos;s folder.</p>
     {{- end }}
+
+    <nav id="pageNavigation" class="gallery-year-navigation" aria-label="Gallery years">
+        {{- range $yearPage := $yearPages }}
+            {{- if eq $yearPage.RelPermalink $page.RelPermalink }}
+                <span aria-current="page" aria-label="{{ $yearPage.Title }}">{{ substr $yearPage.Title 2 }}</span>
+            {{- else }}
+                <a href="{{ $yearPage.RelPermalink }}" aria-label="{{ $yearPage.Title }}">{{ substr $yearPage.Title 2 }}</a>
+            {{- end }}
+        {{- end }}
+    </nav>
 </section>

@@ -699,3 +699,5 @@ esources/\ to \.gitignore\ and untracked them from git to resolve zombie caching
 - Verified with Playwright: mobile title/date both 18px / 18.9px; desktop unchanged (21.6px / 19.8px). Hugo build exits 0.
 ### 2026-12-20 (follow-up tune): Mobile Expanded List Date = 16px
 - Mobile-only `.list-expanded-block > .date` changed to `font-size: 16px` (line-height 1.05 = 16.8px); expanded-list title remains 18px on mobile and desktop values unchanged (21.6px / 19.8px).
+### 2026-12-20 (follow-up tune): Theme Default Set to Light
+- Updated `static/js/theme-toggle.js` fallbacks from `'dark'` to `'light'` (initial theme, DOMContentLoaded init, toggle fallback, and optional unload rollback) so the runtime default matches `data/colors.yml` `default: light`.

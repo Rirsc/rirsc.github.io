@@ -1,5 +1,5 @@
 ---
-title: Gigs
+title: Books
 date: 2019-08-11 10:14:48
 comments: false
 norss: true
@@ -17,6 +17,8 @@ color: var(--default_fg);
 
 ## 2026
 
+Los errantes <span style="color:var(--default_dim_fg);">Olga Tokarczuk</span>  
+Pnin <span style="color:var(--default_dim_fg);">Vladimir Nabokov</span>  
 La creación del yo: Una nueva ciencia de la conciencia <span style="color:var(--default_dim_fg);">Anil Seth</span>  
 No tengo boca y debo gritar <span style="color:var(--default_dim_fg);">Harlan Ellison</span>  
 Forming <span style="color:var(--default_dim_fg);">Jesse Moynihan</span>  

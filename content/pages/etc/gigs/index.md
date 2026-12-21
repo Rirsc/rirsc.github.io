@@ -16,6 +16,11 @@ color: var(--default_fg);
 
 ## 2026
 
+
+#### December
+
+From <span style="color:var(--default_dim_fg);">Sala Vol</span>  
+
 #### November
 
 Magic Pony Productions + Caro Kann <span style="color:var(--default_dim_fg);">Sala Upload</span>  

@@ -728,3 +728,8 @@ esources/\ to \.gitignore\ and untracked them from git to resolve zombie caching
 
 - Reverted the mobile ETC toggle triangle (`assets/scss/style.scss` summary `::after` rules removed).
 - Halved the spacing between blog entries on the expanded list by adding `.list-expanded-block article { margin-bottom: 4em; }` (was inherited `8em`), reducing the visual gap from 144px to 72px mobile and 160px to 80px desktop.
+
+### 2026-12-22 (fix): Mobile ETC Theme Symbol Glass Overflow
+
+- Cause: while cleaning up the pinned-title styles, the ETC submenu theme-toggle spacing was restored from `5px` to `1.2em`, pushing the star ~13px lower than the glass height (`calc(100% + 7.03em)`) was tuned for, so it fell outside the blurred backdrop.
+- Fix: restored `#mobile-theme-toggle { margin-top: 5px; }` inside `.etc-sub-nav` in `assets/scss/style.scss`.

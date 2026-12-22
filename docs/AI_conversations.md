@@ -701,3 +701,30 @@ esources/\ to \.gitignore\ and untracked them from git to resolve zombie caching
 - Mobile-only `.list-expanded-block > .date` changed to `font-size: 16px` (line-height 1.05 = 16.8px); expanded-list title remains 18px on mobile and desktop values unchanged (21.6px / 19.8px).
 ### 2026-12-20 (follow-up tune): Theme Default Set to Light
 - Updated `static/js/theme-toggle.js` fallbacks from `'dark'` to `'light'` (initial theme, DOMContentLoaded init, toggle fallback, and optional unload rollback) so the runtime default matches `data/colors.yml` `default: light`.
+## 2026-12-22: Removed Mobile Pinned ETC Subpage Title
+
+**Task & Decisions:**
+- User disliked the pinned page title label shown below the mobile navbar when entering ETC subpages (AI Generators, Digital Love, Gigs, Quotes, Books, Gallery). Removed it entirely on mobile.
+
+**Changes:**
+- `layouts/partials/header_navigation.html`: removed the `.mobile-current-etc-page` pinned title links and restored all ETC submenu entries (the current page was previously hidden from the dropdown because it was shown as the pinned label). Removed the extra `.mobile-etc-nav-item` class.
+- `assets/scss/style.scss`: removed all pinned-label / unified-glass rules (`:has(.mobile-current-etc-page)` glass heights, L-shaped `clip-path`, pinned-label positioning/background, `$mobile_pinned_label_height`, pinned ETC content top padding). Restored `.etc-sub-nav` `top: calc(100% + 8px)` and the theme-toggle `margin-top: 1.2em`; kept the standard `7.03em` open-menu navbar glass height.
+- `static/js/mobile-etc-menu.js`: removed the `syncPinnedGlass()` measurement/observer code; kept open-menu close-on-click/scroll behavior.
+
+**Verification:**
+- Hugo production-like build completes (679 pages); only the pre-existing `/gallery/2025/IMG20251102162624.webp` metadata warning remains.
+- No references to `mobile-current-etc-page`, `has-unified-etc-glass`, or pinned-label CSS variables remain.
+
+**Next Steps:**
+- Review mobile ETC dropdown and subpage top spacing on a real device.
+- Suggest creating a branch and committing these changes; no commit or push performed.
+
+### 2026-12-22 (follow-up): Mobile ETC Toggle Triangle
+
+- Added a CSS-only classic triangle via `.mobile-etc-menu > summary::after` (inline-block, border triangle using `currentColor`) in `assets/scss/style.scss`.
+- Collapsed state points up (`border-bottom`), expanded state `[open]` points down (`border-top`); inherits hover/active colors and stays hidden on desktop because it lives in the mobile-only media query.
+
+### 2026-12-22 (follow-up): Reverted ETC Triangle & Halved Expanded List Gap
+
+- Reverted the mobile ETC toggle triangle (`assets/scss/style.scss` summary `::after` rules removed).
+- Halved the spacing between blog entries on the expanded list by adding `.list-expanded-block article { margin-bottom: 4em; }` (was inherited `8em`), reducing the visual gap from 144px to 72px mobile and 160px to 80px desktop.
